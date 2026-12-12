@@ -7,7 +7,11 @@
 - [ ] مراجعة مورفي على اللوكال هوست
 
 ## ⏳ لسه
-- [ ] (بإذن مورفي) تشغيل binary بتاع impeccable — بيحمّل برنامج فمحتاج موافقة
+- [x] تشغيل برنامج impeccable (`detect`) — اتصلّح: glow ملوّن، نقطة بتنبض، خط 10.5px، شَرطات كتير
+- [x] النشر على GitHub Pages: https://morfi28i.github.io/physics-lab/ (repo: Morfi28i/physics-lab)
+- [x] روابط المشاركة absolute + صورة og 1200×630 + canonical + sitemap
+- [x] باج اتلقى وقت النشر: الصفحة الرئيسية كانت بتطلع صفحة خطأ مع reduced motion / من غير View Transitions — اتصلّح + تست
+- [ ] (مستني موافقة مورفي) push البورتفوليو — الكارت متضاف ومعروض على http://localhost:5318/#web
 - [ ] (بعد موافقة مورفي) رفع على GitHub Pages + إضافته لقسم Web projects في البورتفوليو
 
 ## ✅ اتعمل

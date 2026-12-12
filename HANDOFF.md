@@ -63,7 +63,7 @@ PLAN.md · TASKS.md · SHORTCUTS.md · HANDOFF.md
 | tools2.js | راسم جراف، تحدي الخط، انتشار الخطأ (قوالب PROP)، أرقام معنوية، ثوابت |
 | extras.js | `modal()` (فيها focus trap)، PWA/تحديث/تثبيت، الإعدادات، الشورتكتس، الجولة، كمّل من مكانك، الشفوي/checklist/ملاحظات في صفحة التجربة |
 
-- **sw.js**: أي تعديل في ملفات js/css → زوّد `VERSION` (دلوقتي pl-v2.0.1) عشان المستخدمين يجيلهم «في نسخة جديدة».
+- **sw.js**: أي تعديل في ملفات js/css → زوّد `VERSION` (شوف آخر قيمة تحت) عشان المستخدمين يجيلهم «في نسخة جديدة».
 - كل التخزين في localStorage بـ prefix `pl:` والقيم JSON (`store.get/set` في lib.js).
 - `autoLabel()` آخر app.js بيدي aria-label تلقائي لأي input من غير label.
 - السكيلز في `.claude/skills/` للبروجكت ده بس (مورفي طلب كده). impeccable بيحتاج يحمّل binary — اسأل مورفي الأول.
@@ -103,4 +103,12 @@ PLAN.md · TASKS.md · SHORTCUTS.md · HANDOFF.md
 ## الجولة الأخيرة
 - make-interfaces-feel-better: hit area 44px لأزرار `.ib`، cross-fade للأيقونات، ضغطة `scale(.96)`، font smoothing، tabular-nums للأرقام، outline للأشكال.
 - باجز اتصلحت من الاختبارات: (1) الديمو كان بيشد الصفحة لفوق في كل خطوة (`scrollInside` في `lab.js`)، (2) Esc بسرعة في الـ modal كان بيضيّع الفوكس (`closed` في `modal()`)، (3) البحث مكانش بيرجّع الفوكس، (4) `sig()` كان بيقص الأرقام الصغيرة، (5) تايمرات الجولة في أشكال التبريد/الشمع بتتراكم (`idleThen` في `figures/_lib.mjs`)، (6) شكل الصوت كان بيعرض v غلط وهو بيتحرك.
-- SW VERSION دلوقتي `pl-v2.4.5`.
+- SW VERSION دلوقتي `pl-v2.5.1`.
+
+## النشر (GitHub Pages)
+- اللايف: https://morfi28i.github.io/physics-lab/ — الريبو `Morfi28i/physics-lab`، فرع `main` من الروت.
+- `.gitignore` بيستبعد `.claude/` (السكيلز ولوكال سيرفر)، `media/*.webm`، والموقع القديم `physics_lab_guide.html`.
+- ملفات الـPDF بتاعة المعمل منشورة (التطبيق بيفتحها). لو مش عايزها public: شيلها من git واستبدل الروابط.
+- النشر = `git push` (Pages بيبني لوحده في دقيقة). قبل أي push: زوّد VERSION في sw.js وشغّل `node tests/e2e.mjs`.
+- صورة المشاركة `icons/og.png` (لقطة الهيرو 1200×630). لو الهيرو اتغيّر صوّرها تاني.
+- **قاعدة البوت:** `route()` الأولاني في آخر app.js عمدًا — لو اتحرّك فوق تعريفات const هيضرب TDZ مع reduced motion.
