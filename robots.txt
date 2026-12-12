@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /tests/
-Disallow: /.claude/
+
+Sitemap: https://morfi28i.github.io/physics-lab/sitemap.xml
