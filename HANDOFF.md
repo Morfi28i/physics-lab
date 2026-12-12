@@ -86,6 +86,7 @@ PLAN.md · TASKS.md · SHORTCUTS.md · HANDOFF.md
 - **KaTeX محلي** في `vendor/katex/` (0.16.11). `renderMath()` بيحمّله أول مرة صفحة فيها `$`. ماترجعش للـ CDN.
 - **الأرقام:** الخانات العددية `type="text" inputmode="decimal"`. `latinDigits()` بتحوّل ٠-٩ و ٫ و ،، و `num()` بتستخدمها.
 - **`·` جوه `\text{}` بيبوّظ KaTeX** (بيطلع أحمر). اكتب `\text{Pa}\cdot\text{s}`.
+- **`.nojekyll` لازم يفضل موجود:** من غيره GitHub Pages بيشيل أي ملف بيبدأ بـ `_` (زي `js/sims/_kit.js`)، و 4 تجارب بتقع على الموقع بس (localhost شغال عادي). فيه unit test بيتأكد من ده.
 - تست الـ QA: `node tests/qa-audit/physics.mjs` (التفاصيل في `tests/qa-audit/README.md`)، والتقرير في `QA_REPORT.md`.
 
 ## مشاكل معروفة / ملاحظات

@@ -100,3 +100,13 @@ test('surface figure: water in a 0.25 mm tube rises ≈ 5.88 cm; mercury is depr
 test('cooling figure: τ = (m + mC)/K for 150 g water ≈ 12 min, as in the sim', () => {
   near((150 + 50 * 0.092) / 0.2147 / 60, 12, 0.05); assert.match(simSrc('cooling'), /K0 = 0\.2147/);
 });
+
+/* Deploy seam: GitHub Pages runs Jekyll, which silently drops files and folders starting with "_"
+   (js/sims/_kit.js went missing live and 4 labs failed). .nojekyll turns that off. */
+test('deploy: any _file in the site needs .nojekyll at the root', async () => {
+  const { readdirSync, existsSync } = await import('node:fs');
+  const root = new URL('..', import.meta.url).pathname;
+  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tests' ? [] : e.isDirectory() ? walk(d + e.name + '/') : [d + e.name]);
+  const underscored = walk(root).filter(f => f.slice(root.length).split('/').some(part => part.startsWith('_')));
+  if (underscored.length) assert.ok(existsSync(root + '.nojekyll'), `.nojekyll missing; Pages would drop: ${underscored.slice(0, 3).join(', ')}`);
+});
