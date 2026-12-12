@@ -12,7 +12,7 @@
   .dp h1 { font: 700 34px var(--f-display); margin: 0; } .dp h2 { font: 600 22px var(--f-display); margin: 0 0 14px; }
   .dp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .sw div { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--panel); opacity: 0; transform: translateY(8px); animation: dpIn .5s var(--spring) forwards; animation-delay: calc(var(--i) * 30ms); }
+  .sw div { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--panel); opacity: 0; transform: translateY(8px); animation: dpIn .5s var(--ease-snap) forwards; animation-delay: calc(var(--i) * 30ms); }
   .sw i { display: block; height: 64px; background: var(--c); }
   .sw span { display: block; padding: 8px 10px; font: 12px var(--f-mono); direction: ltr; text-align: left; }
   .ty > * { margin: 0 0 8px; } .ty .m { font: 13px var(--f-mono); color: var(--muted); direction: ltr; text-align: left; }
@@ -44,7 +44,7 @@
 
   <section><h2>الحركة: دوس على الكارت</h2><div class="mo">
     <div class="card" style="--e:var(--ease)"><b>--ease</b><div class="track"><i class="dot"></i></div></div>
-    <div class="card" style="--e:var(--spring)"><b>--spring</b><div class="track"><i class="dot"></i></div></div>
+    <div class="card" style="--e:var(--ease-snap)"><b>--ease-snap</b><div class="track"><i class="dot"></i></div></div>
   </div></section>
 
   <section><h2>الكومبوننتس</h2><div class="row">

@@ -67,7 +67,7 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
         <div class="start-ov" hidden>
           <div class="start-card">
             <div class="start-ico">${ICON.play}</div>
-            <h4>شاهد التجربة وهي بتتعمل</h4>
+            <h3>شاهد التجربة وهي بتتعمل</h3>
             <p>هتتعمل خطوة بخطوة زي خطوات المادة بالظبط، والقراءات هتتسجل في جدول النتايج والجراف هيترسم لوحده.</p>
             <p class="warn-rows" hidden></p>
             <div class="row"><button class="btn primary" data-go>ابدأ العرض</button><button class="btn ghost" data-cancel>رجوع</button></div>
@@ -75,12 +75,12 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
         </div>
       </div>
       <aside class="lab-side">
-        <section class="panel ctl"><h5>الإعدادات</h5><div class="controls"></div></section>
-        <section class="panel act"><h5>التحكم</h5><div class="actions"></div>
+        <section class="panel ctl"><h3>الإعدادات</h3><div class="controls"></div></section>
+        <section class="panel act"><h3>التحكم</h3><div class="actions"></div>
           <button class="btn rec" data-rec>${ICON.rec}<span>سجّل القراءة</span><kbd>R</kbd></button>
           <p class="rec-hint">${sim.recordHint || ''}</p>
         </section>
-        <section class="panel stp"><h5>خطوات المادة <small>(PDF)</small></h5><ol class="mini-steps">${exp.steps.map((s, i) => `<li data-i="${i}"><span>${i + 1}</span><div>${s}</div></li>`).join('')}</ol></section>
+        <section class="panel stp"><h3>خطوات المادة <small>(PDF)</small></h3><ol class="mini-steps">${exp.steps.map((s, i) => `<li data-i="${i}"><span>${i + 1}</span><div>${s}</div></li>`).join('')}</ol></section>
       </aside>
     </div>
   </div>`);
@@ -326,7 +326,7 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
   const res = h(`<div class="results">
     <div class="res-grid">
       <div class="panel res-data">
-        <div class="res-head"><h4>جدول القراءات</h4>
+        <div class="res-head"><h3>جدول القراءات</h3>
           <div class="res-btns">
             <button class="btn sm" data-r="sample">بيانات نموذجية</button>
             <button class="btn sm" data-r="add">+ صف</button>

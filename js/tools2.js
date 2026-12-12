@@ -28,25 +28,25 @@ const PROP = {
 
 export function renderMoreTools(root) {
   const wrap = h(`<div class="tools-grid more-tools">
-    <div class="tool wide" data-reveal id="tPlot"><h3>${ic('chart')} راسم الجراف + أفضل خط</h3>
+    <div class="tool wide" data-reveal id="tPlot"><h2>${ic('chart')} راسم الجراف + أفضل خط</h2>
       <p class="muted">الصق نقطك (x y في كل سطر، أو x,y). مناسب لأي تجربة أو لقراءاتك من الورق.</p>
       <div class="plot-grid"><div><textarea id="plIn" rows="8">20 0.83\n40 1.62\n60 2.43\n80 3.22\n100 4.03</textarea>
         <div class="row2"><input id="plX" placeholder="اسم محور x" value="L (cm)"><input id="plY" placeholder="اسم محور y" value="T² (s²)"></div>
         <label class="ctl-tog sm"><span class="lbl">الخط يعدّي بنقطة الأصل</span><input type="checkbox" id="pl0"><i></i></label>
         <div class="sw-btns"><button class="btn sm" id="plSvg">⬇ SVG</button><button class="btn sm" id="plPng">⬇ PNG</button></div></div>
         <div><div id="plChart"></div><div class="summary" id="plOut"></div></div></div></div>
-    <div class="tool" data-reveal id="tFit"><h3>${ic('target')} تحدّي: ارسم أفضل خط بإيدك</h3>
+    <div class="tool" data-reveal id="tFit"><h2>${ic('target')} تحدّي: ارسم أفضل خط بإيدك</h2>
       <p class="muted">اسحب طرفي الخط عشان يعدّي بين النقط بأحسن شكل، وبعدين قارن بالـ least squares.</p>
       <canvas id="fitCv" class="fit-cv"></canvas>
       <div class="sw-btns"><button class="btn primary" id="fitCheck">قارن ✓</button><button class="btn" id="fitNew">نقط جديدة</button></div><div class="fit-res" id="fitRes"></div></div>
-    <div class="tool" data-reveal id="tProp"><h3>± حاسبة انتشار الخطأ</h3>
+    <div class="tool" data-reveal id="tProp"><h2>± حاسبة انتشار الخطأ</h2>
       <select id="ppT">${Object.entries(PROP).map(([k, p]) => `<option value="${k}">${p.name}</option>`).join('')}</select>
       <div id="ppVars"></div><div class="big-out" id="ppOut"></div><div id="ppBars"></div>
       <p class="muted sm">الخطأ النسبي للنتيجة = الجذر التربيعي لمجموع (الأُس × الخطأ النسبي لكل متغير)². الأعمدة بتوريك مين أكتر حاجة بتأثر — حسّن قياسها.</p></div>
-    <div class="tool" data-reveal id="tSig"><h3>${ic('hash')} الأرقام المعنوية والتقريب</h3>
+    <div class="tool" data-reveal id="tSig"><h2>${ic('hash')} الأرقام المعنوية والتقريب</h2>
       <div class="row2"><input id="sgIn" value="0.0045060" inputmode="decimal"><input id="sgN" type="number" min="1" max="10" value="3"></div>
       <div class="summary" id="sgOut"></div></div>
-    <div class="tool wide" data-reveal id="tConst"><h3>${ic('ruler')} ثوابت فيزيائية <small class="muted">(اضغط للنسخ)</small></h3>
+    <div class="tool wide" data-reveal id="tConst"><h2>${ic('ruler')} ثوابت فيزيائية <small class="muted">(اضغط للنسخ)</small></h2>
       <div class="consts">${CONSTS.map(([s, n, v, raw]) => `<button class="const" data-copy="${raw}" data-sfx="pop"><b>${s}</b><span>${n}</span><em class="ltr">${v}</em></button>`).join('')}</div></div>
   </div>`);
   root.append(wrap);

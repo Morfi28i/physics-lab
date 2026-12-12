@@ -33,17 +33,17 @@ const UNITS = {
 
 export function renderTools(root) {
   root.innerHTML = `<div class="tools-grid" style="padding-bottom:60px">
-    <div class="tool" data-reveal><h3>⏱ ساعة إيقاف</h3><div class="sw-t" id="swT">00:00.00</div>
+    <div class="tool" data-reveal><h2>⏱ ساعة إيقاف</h2><div class="sw-t" id="swT">00:00.00</div>
       <div class="sw-btns"><button class="btn primary" id="swGo">ابدأ</button><button class="btn" id="swLap">لفة</button><button class="btn" id="swRst">تصفير</button></div>
       <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:14px">${ic('bell')} منبّه كل <input id="swInt" type="number" value="30" style="width:70px;text-align:center"> ثانية</label>
       <ol class="sw-laps" id="swLaps"></ol></div>
-    <div class="tool" data-reveal style="--d:1"><h3>⇄ محوّل الوحدات</h3><select id="uCat">${Object.keys(UNITS).map(k => `<option>${k}</option>`).join('')}</select>
+    <div class="tool" data-reveal style="--d:1"><h2>⇄ محوّل الوحدات</h2><select id="uCat">${Object.keys(UNITS).map(k => `<option>${k}</option>`).join('')}</select>
       <div class="row2" style="margin-top:8px"><input id="uVal" type="number" value="1"><select id="uFrom"></select></div><select id="uTo"></select><div class="big-out" id="uRes"></div></div>
-    <div class="tool" data-reveal style="--d:2"><h3>∑ إحصاء وأخطاء</h3><p style="margin:0 0 8px;color:var(--muted);font-size:14px">الصق قراءات متكررة (مسافة/فاصلة/سطر):</p><textarea id="stIn">2.01 1.98 2.03 2.00 1.99</textarea>
+    <div class="tool" data-reveal style="--d:2"><h2>∑ إحصاء وأخطاء</h2><p style="margin:0 0 8px;color:var(--muted);font-size:14px">الصق قراءات متكررة (مسافة/فاصلة/سطر):</p><textarea id="stIn">2.01 1.98 2.03 2.00 1.99</textarea>
       <div class="row2" id="stOut" style="margin-top:10px"></div></div>
-    <div class="tool" data-reveal><h3>${ic('book')} قاموس المصطلحات</h3><input id="gQ" placeholder="ابحث…"><div class="gloss" id="gList"></div></div>
-    <div class="tool" data-reveal style="--d:1;grid-column:1/-1"><h3>∫ ورقة القوانين</h3><div class="formula-sheet">${FORMULAS.map(([n, f]) => `<div><b>${n}</b><div>$$${f}$$</div></div>`).join('')}</div></div>
-    <div class="tool" data-reveal><h3>${ic('save')} نسخة احتياطية</h3><p style="margin:0 0 12px;color:var(--muted);font-size:14px">كل قراءاتك محفوظة في المتصفح ده. صدّرها عشان تنقلها لجهاز تاني.</p>
+    <div class="tool" data-reveal><h2>${ic('book')} قاموس المصطلحات</h2><input id="gQ" placeholder="ابحث…"><div class="gloss" id="gList"></div></div>
+    <div class="tool" data-reveal style="--d:1;grid-column:1/-1"><h2>∫ ورقة القوانين</h2><div class="formula-sheet">${FORMULAS.map(([n, f]) => `<div><b>${n}</b><div>$$${f}$$</div></div>`).join('')}</div></div>
+    <div class="tool" data-reveal><h2>${ic('save')} نسخة احتياطية</h2><p style="margin:0 0 12px;color:var(--muted);font-size:14px">كل قراءاتك محفوظة في المتصفح ده. صدّرها عشان تنقلها لجهاز تاني.</p>
       <div class="sw-btns"><button class="btn primary" id="bkOut">تصدير JSON</button><label class="btn">استيراد<input type="file" id="bkIn" accept=".json" hidden></label></div></div>
   </div>`;
   renderMath(root);
@@ -92,13 +92,13 @@ export function renderReport(root, EXPS, loadSim) {
   $$('input', root).forEach(i => i.addEventListener('input', save));
   const build = async () => {
     const sel = $$('.checks input:checked', root).map(c => EXPS[+c.value]); const o = $('#rOut');
-    let html = `<div class="card" style="margin-bottom:16px"><h3 style="margin:0">تقرير معمل الفيزياء</h3><p style="margin:6px 0 0;color:var(--muted)">الاسم: <b>${$('#rName').value || '—'}</b> · الكود: <b>${$('#rCode').value || '—'}</b> · المجموعة: <b>${$('#rGroup').value || '—'}</b> · التاريخ: <b>${$('#rDate').value}</b></p></div>`;
+    let html = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0">تقرير معمل الفيزياء</h2><p style="margin:6px 0 0;color:var(--muted)">الاسم: <b>${$('#rName').value || '—'}</b> · الكود: <b>${$('#rCode').value || '—'}</b> · المجموعة: <b>${$('#rGroup').value || '—'}</b> · التاريخ: <b>${$('#rDate').value}</b></p></div>`;
     for (const e of sel) {
       const sim = await loadSim(e.id); if (!sim) continue; const A = sim.analysis;
       const d = store.get('data:' + e.id, null) || { fields: {}, rows: [] };
       const f = Object.fromEntries(A.fields.map(x => [x.id, d.fields?.[x.id] ?? x.value]));
       const out = A.compute(f, d.rows);
-      html += `<div class="card" style="margin-bottom:16px;break-inside:avoid"><h3>${e.manual} — ${e.ar} <small style="color:var(--muted);font-family:var(--f-mono)">${e.en}</small></h3>
+      html += `<div class="card" style="margin-bottom:16px;break-inside:avoid"><h2>${e.manual} — ${e.ar} <small style="color:var(--muted);font-family:var(--f-mono)">${e.en}</small></h2>
         <p><b>الهدف:</b> ${e.aim[0]}</p>
         <p style="font-size:14px;color:var(--muted)">${A.fields.map(x => `${x.label} = <b>${f[x.id]}</b>`).join(' · ')}</p>
         <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>#</th>${A.cols.map(c => `<th class="in">${c}</th>`).join('')}${A.derived.map(c => `<th class="dv">${c}</th>`).join('')}</tr></thead><tbody>${d.rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map(v => `<td>${v}</td>`).join('')}${(out.derived?.[i] || []).map(v => `<td class="dv">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>

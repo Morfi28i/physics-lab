@@ -15,7 +15,9 @@ const AR_CSS = `
 .iso-plate-corner[data-corner="readout"]{direction:ltr;unicode-bidi:plaintext;font-family:var(--anatomy-mono)!important}
 .iso-plate-corner[data-corner="fig"]{font-family:var(--anatomy-mono)!important}
 .iso-legend{direction:rtl;text-align:right}
-.iso-stage{cursor:pointer;outline:none}.iso-stage:focus-visible{box-shadow:0 0 0 2px var(--anatomy-hi);border-radius:6px}
+.iso-stage{cursor:pointer;outline:none}.iso-stage:focus-visible{outline:2px solid var(--anatomy-hi);outline-offset:2px;border-radius:6px}
+/* text contrast >= 4.5:1 on both plates (kit muted was 3-3.9:1) */
+body.iso[data-theme="dark"]{--anatomy-muted:#9a9a9a}body.iso[data-theme="light"]{--anatomy-muted:#66666b}
 `;
 const FONT = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">`;
 

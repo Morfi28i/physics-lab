@@ -88,7 +88,7 @@ function aboutBlock() {
     <div class="dev" data-reveal>
       <div class="dev-av">M</div>
       <div>
-        <h3>Morfi</h3>
+        <h2>Morfi</h2>
         <p class="role">Motion designer · Video editor · Web developer</p>
         <p>مورفي موشن ديزاينر ومونتير بخبرة 3 سنين، وويب ديزاينر وديفلوبر. المشروع ده اتعمل عشان يحوّل معمل الفيزياء من ورق وجداول لتجربة بتتحرك قدامك — كل حركة فيه محسوبة بالفيزياء الحقيقية.</p>
         <div class="chips"><span>Motion Design</span><span>Video Editing</span><span>Web Design</span><span>Front-end</span></div>
@@ -163,7 +163,7 @@ async function expPage(id, section) {
     <h1>${words.map((w, k) => `<span class="w"><span style="--i:${k}">${w}</span></span>`).join(' ')}</h1>
     <p class="en">${e.en}</p>
     <div class="xmeta"><span class="pill">${ic('book')} <b>${e.manual}</b> في ملف المحاضرات</span><span class="pill">${ic('clock')} ${e.time}</span><span class="pill">${ic('gauge')} ${e.level}</span><span class="pill">${ic('key')} <b>${e.key}</b></span><a class="pill" href="pdf/${e.pdf}" target="_blank" rel="noopener">${ic('file')} افتح الـ PDF الأصلي ↗</a></div>
-    <div class="aim"><div data-reveal><h4>AIM · الهدف</h4><p>${e.aim[0]}</p><p class="en-t">${e.aim[1]}</p></div><div data-reveal style="--d:1"><h4>TOOLS · الأدوات</h4><p>${e.tools[0]}</p><p class="en-t">${e.tools[1]}</p></div></div>
+    <div class="aim"><div data-reveal><h2>AIM · الهدف</h2><p>${e.aim[0]}</p><p class="en-t">${e.aim[1]}</p></div><div data-reveal style="--d:1"><h2>TOOLS · الأدوات</h2><p>${e.tools[0]}</p><p class="en-t">${e.tools[1]}</p></div></div>
   </div></section>
   <nav class="subnav" aria-label="أقسام التجربة"><div class="wrap">${SECTIONS.map(([k, l]) => `<a href="#/exp/${e.id}/${k}" data-sec="${k}">${l}</a>`).join('')}</div></nav>
   <section class="xsec" id="s-lab"><div class="wrap"><h2><span class="n">${N('lab')}</span>المعمل الافتراضي</h2><p class="sub">اختار «شاهد التجربة» عشان تتعمل قدامك، أو «اعملها بنفسك» وتحكّم في كل حاجة. اسحب الحاجات بالماوس لما يكون ده متاح.</p><div id="labHost"></div></div></section>
@@ -228,7 +228,7 @@ function examPage() { document.title = 'امتحان تجريبي | معمل ا�
 function progressPage() { document.title = 'تقدّمي | معمل الفيزياء'; app.innerHTML = pageHero('MY PROGRESS', 'تقدّمي', 'كل حاجة محفوظة على جهازك. صدّرها من الأدوات ← نسخة احتياطية عشان تنقلها.') + `<div class="wrap page-pad" id="pHost"></div>`; renderProgress($('#pHost'), EXPS); $$('#pHost [data-count]').forEach(el => countUp(el, +el.dataset.count, 1300)); }
 function reportPage() { document.title = 'تقرير المعمل | معمل الفيزياء'; track('tool', { id: 'report' }); app.innerHTML = `<section class="xhero" style="--hue:var(--accent)"><div class="wrap"><h1>تقرير المعمل</h1><p class="sub" style="color:var(--muted)">اختار التجارب واطبع تقرير فيه القراءات والجراف والنتايج — أو احفظه PDF.</p></div></section><div class="wrap" id="repHost"></div>`; renderReport($('#repHost'), EXPS, loadSim); }
 function aboutPage() { document.title = 'عن المطوّر | معمل الفيزياء'; app.innerHTML = `<section class="xhero" style="--hue:var(--accent)"><div class="wrap"><h1>عن المشروع والمطوّر</h1></div></section>${aboutBlock()}
-  <section class="sec" style="padding-top:0"><div class="wrap"><div class="card prose" data-reveal><h3><i>${ic('gear')}</i>إزاي اتبنى</h3><p>كل تجربة ليها محاكاة فيزيائية حقيقية بتتحسب كل frame: البندول بيتحل بمعادلته الكاملة (RK4)، الزنبرك بقانون هوك مع حد مرونة حقيقي، الشمع بتبريد نيوتن + حرارة كامنة، الكرة في الجلسرين بقوة ستوكس، والصوت بصوت حقيقي بيعلى عند الرنين. القراءات فيها خطأ قياس صغير زي المعمل الحقيقي.</p><p>المحتوى مترجم ومراجع على ملفات المعمل، وفي كل تجربة قسم «مطابقة المادة» فيه الأخطاء اللي لقيتها في الـ PDF نفسه وتصحيحها.</p></div></div></section>`; }
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="card prose" data-reveal><h2><i>${ic('gear')}</i>إزاي اتبنى</h2><p>كل تجربة ليها محاكاة فيزيائية حقيقية بتتحسب كل frame: البندول بيتحل بمعادلته الكاملة (RK4)، الزنبرك بقانون هوك مع حد مرونة حقيقي، الشمع بتبريد نيوتن + حرارة كامنة، الكرة في الجلسرين بقوة ستوكس، والصوت بصوت حقيقي بيعلى عند الرنين. القراءات فيها خطأ قياس صغير زي المعمل الحقيقي.</p><p>المحتوى مترجم ومراجع على ملفات المعمل، وفي كل تجربة قسم «مطابقة المادة» فيه الأخطاء اللي لقيتها في الـ PDF نفسه وتصحيحها.</p></div></div></section>`; }
 function notFound() { app.innerHTML = `<section class="sec"><div class="wrap" style="text-align:center"><h1 style="font:700 80px var(--f-mono)">404</h1><p>الصفحة دي مش موجودة.</p><a class="btn primary" href="#/">الرئيسية</a></div></section>`; }
 
 /* ============================ ROUTER ============================ */

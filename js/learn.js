@@ -90,7 +90,7 @@ export function renderFlashcards(root, EXPS) {
 export function renderExam(root, EXPS) {
   const best = store.get('examBest', null);
   root.innerHTML = `<div class="exam-setup card" data-reveal>
-    <h3>امتحان تجريبي من كل التجارب</h3><p class="muted">أسئلة عشوائية من اختبارات التمان تجارب، الاختيارات بتتلخبط كل مرة، ودقيقة لكل سؤال.</p>
+    <h2>امتحان تجريبي من كل التجارب</h2><p class="muted">أسئلة عشوائية من اختبارات التمان تجارب، الاختيارات بتتلخبط كل مرة، ودقيقة لكل سؤال.</p>
     <div class="exam-opts"><label><span>عدد الأسئلة</span><select id="exN"><option>10</option><option selected>20</option><option value="999">كل الأسئلة</option></select></label>
     <label><span>التجارب</span><select id="exE"><option value="all">كلهم</option>${EXPS.map(e => `<option value="${e.id}">${e.ar}</option>`).join('')}</select></label>
     <label><span>الوقت</span><select id="exT"><option value="60">دقيقة للسؤال</option><option value="30">30 ثانية (صعب)</option><option value="0">من غير وقت</option></select></label></div>
@@ -108,7 +108,7 @@ export function renderExam(root, EXPS) {
     R.innerHTML = `<div class="exam-top"><div class="timer" ${per ? '' : 'hidden'}><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17" pathLength="100"/></svg><b></b></div><div class="exam-dots">${qs.map(() => '<i></i>').join('')}</div></div><div class="exam-q"></div>`;
     const showQ = () => {
       const q = qs[i], box = $('.exam-q', R);
-      box.innerHTML = `<small>سؤال ${i + 1} من ${qs.length} · ${q.e.ar}</small><h3>${q.q}</h3><div class="opts">${q.opts.map((o, j) => `<button data-o="${j}" data-sfx="none"><kbd>${j + 1}</kbd>${o.o}</button>`).join('')}</div>`;
+      box.innerHTML = `<small>سؤال ${i + 1} من ${qs.length} · ${q.e.ar}</small><h2>${q.q}</h2><div class="opts">${q.opts.map((o, j) => `<button data-o="${j}" data-sfx="none"><kbd>${j + 1}</kbd>${o.o}</button>`).join('')}</div>`;
       renderMath(box); box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
     };
     const pick = j => {
@@ -126,9 +126,9 @@ export function renderExam(root, EXPS) {
       const best = store.get('examBest', 0); if (pct > best) store.set('examBest', pct);
       track('exam', { pct }); sfx(pct >= 60 ? 'success' : 'error'); if (pct >= 80) confetti({ n: 200 });
       R.innerHTML = `<div class="exam-end card"><div class="big-score" style="--v:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><div><b data-count="${pct}">0</b><small>%</small></div></div>
-        <h3>${pct >= 90 ? 'ممتاز! 🏆' : pct >= 75 ? 'جيد جداً 👏' : pct >= 60 ? 'كويس — راجع الغلطات' : 'محتاج مراجعة 📚'}</h3><p class="mono">${score} / ${qs.length}${pct > best ? ' · رقم قياسي جديد!' : ''}</p>
+        <h2>${pct >= 90 ? 'ممتاز! 🏆' : pct >= 75 ? 'جيد جداً 👏' : pct >= 60 ? 'كويس — راجع الغلطات' : 'محتاج مراجعة 📚'}</h2><p class="mono">${score} / ${qs.length}${pct > best ? ' · رقم قياسي جديد!' : ''}</p>
         <div class="row-btns"><button class="btn primary" id="exAgain">امتحان جديد</button><a class="btn" href="#/learn">راجع بالفلاش كاردز</a></div></div>
-        <h3 class="blk-h">المراجعة</h3><div class="exam-review">${qs.map((q, k) => { const a = ans[k], right = a >= 0 && q.opts[a]?.ok; return `<div class="rv ${right ? 'ok' : 'no'}"><b>${k + 1}. ${q.q}</b><span>✓ ${q.opts.find(o => o.ok).o}</span>${!right ? `<span class="you">إجابتك: ${a >= 0 ? q.opts[a].o : 'الوقت خلص'}</span>` : ''}<small>${q.e.ar}</small></div>`; }).join('')}</div>`;
+        <h2 class="blk-h">المراجعة</h2><div class="exam-review">${qs.map((q, k) => { const a = ans[k], right = a >= 0 && q.opts[a]?.ok; return `<div class="rv ${right ? 'ok' : 'no'}"><b>${k + 1}. ${q.q}</b><span>✓ ${q.opts.find(o => o.ok).o}</span>${!right ? `<span class="you">إجابتك: ${a >= 0 ? q.opts[a].o : 'الوقت خلص'}</span>` : ''}<small>${q.e.ar}</small></div>`; }).join('')}</div>`;
       renderMath(R); $$('[data-count]', R).forEach(el => import('./lib.js').then(m => m.countUp(el, +el.dataset.count, 1200)));
       $('#exAgain', R).onclick = () => renderExam(root, EXPS);
     };

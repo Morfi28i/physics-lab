@@ -6,3 +6,8 @@ node_modules/
 media/.raw/
 media/*.webm
 physics_lab_guide.html
+
+# impeccable: personal consent + cache stay local
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/*.log

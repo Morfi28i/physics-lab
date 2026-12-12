@@ -4,6 +4,7 @@
    this module updates pl:prog, unlocks badges (toast + sound + confetti).
    ============================================================ */
 import { store, h, $, $$, fmt } from './lib.js';
+import { ic } from './icons.js';
 import { sfx, haptic, confetti } from './sfx.js';
 
 const KEY = 'prog';
@@ -114,7 +115,7 @@ export function renderProgress(root, EXPS) {
   <div class="prog-top">
     <div class="lvl-card" data-reveal>
       <div class="lvl-ring" style="--p:${L.pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100"/></svg><div><small>المستوى</small><b>${L.lv}</b></div></div>
-      <div><h3>${L.name}</h3><p class="mono"><b data-count="${L.xp}">0</b> XP · فاضل ${L.next - L.xp} XP للمستوى الجاي</p>
+      <div><h2>${L.name}</h2><p class="mono"><b data-count="${L.xp}">0</b> XP · فاضل ${L.next - L.xp} XP للمستوى الجاي</p>
       <div class="xp-bar"><i style="width:${L.pct}%"></i></div></div>
     </div>
     <div class="stat-tiles">
@@ -124,14 +125,14 @@ export function renderProgress(root, EXPS) {
       <div class="tile" data-reveal style="--d:4"><span>🏅</span><b data-count="${Object.keys(p.badges).length}">0</b><small>من ${BADGES.length} إنجاز</small></div>
     </div>
   </div>
-  <h3 class="blk-h">أيام المذاكرة (آخر 4 أسابيع)</h3>
+  <h2 class="blk-h">أيام المذاكرة (آخر 4 أسابيع)</h2>
   <div class="heat" data-reveal>${days.map((d, i) => `<i class="${p.days.includes(d) ? 'on' : ''}" style="--i:${i}" title="${d}"></i>`).join('')}</div>
-  <h3 class="blk-h">التجارب</h3>
+  <h2 class="blk-h">التجارب</h2>
   <div class="exp-prog">${EXPS.map((e, i) => { const x = expStat(e); return `<a class="ep" href="#/exp/${e.id}" style="--hue:${e.hue};--d:${i % 4}" data-reveal>
       <div class="ep-ring" style="--p:${x.pct}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="arc" cx="24" cy="24" r="20" pathLength="100"/></svg><b>${Math.round(x.pct)}%</b></div>
       <div><b>${e.ar}</b><div class="ep-parts">${['زرتها', '3 قراءات', 'نص الخطوات', 'الاختبار كامل', 'خطأ < 5%'].map((t, k) => `<span class="${x.parts[k] ? 'ok' : ''}">${x.parts[k] ? '✓' : '○'} ${t}</span>`).join('')}</div>
       ${x.err !== undefined ? `<small class="mono">أحسن نسبة خطأ: ${fmt(x.err, 2)}%</small>` : ''}</div></a>`; }).join('')}</div>
-  <h3 class="blk-h">الإنجازات</h3>
-  <div class="badges">${BADGES.map(([id, icon, t, d], i) => `<div class="badge ${p.badges[id] ? 'got' : ''}" style="--d:${i % 6}" data-reveal><span class="b-ico">${icon}</span><b>${t}</b><small>${d}</small>${p.badges[id] ? `<em>${p.badges[id]}</em>` : '<em>🔒</em>'}</div>`).join('')}</div>
-  ${p.exams.length ? `<h3 class="blk-h">نتايج الامتحانات التجريبية</h3><div class="exam-hist" data-reveal>${p.exams.map(v => `<i style="--v:${v}" title="${v}%"><span>${v}</span></i>`).join('')}</div>` : ''}`;
+  <h2 class="blk-h">الإنجازات</h2>
+  <div class="badges">${BADGES.map(([id, icon, t, d], i) => `<div class="badge ${p.badges[id] ? 'got' : ''}" style="--d:${i % 6}" data-reveal><span class="b-ico">${icon}</span><b>${t}</b><small>${d}</small>${p.badges[id] ? `<em>${p.badges[id]}</em>` : `<em aria-label="لسه مقفولة">${ic('lock')}</em>`}</div>`).join('')}</div>
+  ${p.exams.length ? `<h2 class="blk-h">نتايج الامتحانات التجريبية</h2><div class="exam-hist" data-reveal>${p.exams.map(v => `<i style="--v:${v}" title="${v}%"><span>${v}</span></i>`).join('')}</div>` : ''}`;
 }
