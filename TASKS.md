@@ -11,8 +11,12 @@
 - [x] النشر على GitHub Pages: https://morfi28i.github.io/physics-lab/ (repo: Morfi28i/physics-lab)
 - [x] روابط المشاركة absolute + صورة og 1200×630 + canonical + sitemap
 - [x] باج اتلقى وقت النشر: الصفحة الرئيسية كانت بتطلع صفحة خطأ مع reduced motion / من غير View Transitions — اتصلّح + تست
-- [ ] (مستني موافقة مورفي) push البورتفوليو — الكارت متضاف ومعروض على http://localhost:5318/#web
-- [ ] (بعد موافقة مورفي) رفع على GitHub Pages + إضافته لقسم Web projects في البورتفوليو
+- [x] push البورتفوليو بكارت معمل الفيزياء (بعد موافقة مورفي)
+- [x] impeccable hook شغّال + كل ملاحظاته اتصلحت (commit 4da3775)
+- [x] QA كامل (full-test.md) للمعمل والبورتفوليو → `QA_REPORT.md` في كل مشروع + `tests/qa-audit/`
+- [x] تصليح كل مشاكل الـ QA: المعمل 0 fail (كان 5)، البورتفوليو 0 fail (كان 7)
+- [ ] (مستني موافقة مورفي) push المعمل والبورتفوليو بعد مراجعة اللوكال هوست
+- [ ] (مستني موافقة مورفي) تسطيب Firefox + WebKit للتست (~200MB) وتشغيل الـ QA عليهم
 
 ## ✅ اتعمل
 - [x] باقي السكيلز: make-interfaces-feel-better، e2e-testing (12 اختبار)، tdd (15 اختبار)، ui-demo (فيديو `media/demo-physics-lab.mp4`)، matt-code-review — 6 باجز اتلقوا واتصلحوا (PLAN.md 63–67)

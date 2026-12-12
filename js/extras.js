@@ -150,7 +150,8 @@ export function tour(force) {
     const [sel, t, p] = steps[i], el = $(sel); el.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
     setTimeout(() => {
       const r = el.getBoundingClientRect(), pad = 10, sp = $('.tour-spot', ov), tip = $('.tour-tip', ov);
-      Object.assign(sp.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+      // moved with transform, not left/top: no layout shift (CLS) while the spotlight travels
+      Object.assign(sp.style, { transform: `translate(${r.left - pad}px, ${r.top - pad}px)`, width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
       $('small', tip).textContent = `${i + 1} / ${steps.length}`; $('b', tip).textContent = t; $('p', tip).textContent = p;
       $('[data-t=next]', tip).textContent = i === steps.length - 1 ? 'يلا نبدأ ✓' : 'التالي ←';
       const below = r.bottom + 200 < innerHeight; tip.style.top = (below ? r.bottom + 18 : Math.max(12, r.top - tip.offsetHeight - 18)) + 'px';

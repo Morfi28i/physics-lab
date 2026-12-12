@@ -87,7 +87,7 @@ function xpFloat(n) {
   el.style.left = r.left + r.width / 2 + 'px'; el.style.top = r.bottom + 'px'; document.body.append(el); setTimeout(() => el.remove(), 1300);
   anchor.classList.remove('bump'); void anchor.offsetWidth; anchor.classList.add('bump'); paintXpChip();
 }
-export function paintXpChip() { const c = $('#xpChip'); if (!c) return; const L = levelOf(getProg().xp), s = streakOf(); c.innerHTML = `<b>Lv ${L.lv}</b><i style="--p:${L.pct}%"></i>${s ? `<span class="fire">🔥${s}</span>` : ''}`; c.title = `${L.name} — ${L.xp} XP`; }
+export function paintXpChip() { const c = $('#xpChip'); if (!c) return; const L = levelOf(getProg().xp), s = streakOf(); c.innerHTML = `<b>Lv ${L.lv}</b><span class="sr-only"> تقدّمي: ${L.name}، ${L.xp} XP</span><i style="--p:${L.pct}%" aria-hidden="true"></i>${s ? `<span class="fire">🔥${s}<span class="sr-only"> أيام ستريك</span></span>` : ''}`; c.title = `${L.name} — ${L.xp} XP`; }
 
 let toastQ = Promise.resolve();
 function badgeToast([id, icon, title, desc]) {
@@ -133,6 +133,6 @@ export function renderProgress(root, EXPS) {
       <div><b>${e.ar}</b><div class="ep-parts">${['زرتها', '3 قراءات', 'نص الخطوات', 'الاختبار كامل', 'خطأ < 5%'].map((t, k) => `<span class="${x.parts[k] ? 'ok' : ''}">${x.parts[k] ? '✓' : '○'} ${t}</span>`).join('')}</div>
       ${x.err !== undefined ? `<small class="mono">أحسن نسبة خطأ: ${fmt(x.err, 2)}%</small>` : ''}</div></a>`; }).join('')}</div>
   <h2 class="blk-h">الإنجازات</h2>
-  <div class="badges">${BADGES.map(([id, icon, t, d], i) => `<div class="badge ${p.badges[id] ? 'got' : ''}" style="--d:${i % 6}" data-reveal><span class="b-ico">${icon}</span><b>${t}</b><small>${d}</small>${p.badges[id] ? `<em>${p.badges[id]}</em>` : `<em aria-label="لسه مقفولة">${ic('lock')}</em>`}</div>`).join('')}</div>
+  <div class="badges">${BADGES.map(([id, icon, t, d], i) => `<div class="badge ${p.badges[id] ? 'got' : ''}" style="--d:${i % 6}" data-reveal><span class="b-ico">${icon}</span><b>${t}</b><small>${d}</small>${p.badges[id] ? `<em>${p.badges[id]}</em>` : `<em>${ic('lock')}<span class="sr-only">لسه مقفولة</span></em>`}</div>`).join('')}</div>
   ${p.exams.length ? `<h2 class="blk-h">نتايج الامتحانات التجريبية</h2><div class="exam-hist" data-reveal>${p.exams.map(v => `<i style="--v:${v}" title="${v}%"><span>${v}</span></i>`).join('')}</div>` : ''}`;
 }

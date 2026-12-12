@@ -44,7 +44,7 @@ export function renderMoreTools(root) {
       <div id="ppVars"></div><div class="big-out" id="ppOut"></div><div id="ppBars"></div>
       <p class="muted sm">الخطأ النسبي للنتيجة = الجذر التربيعي لمجموع (الأُس × الخطأ النسبي لكل متغير)². الأعمدة بتوريك مين أكتر حاجة بتأثر — حسّن قياسها.</p></div>
     <div class="tool" data-reveal id="tSig"><h2>${ic('hash')} الأرقام المعنوية والتقريب</h2>
-      <div class="row2"><input id="sgIn" value="0.0045060" inputmode="decimal"><input id="sgN" type="number" min="1" max="10" value="3"></div>
+      <div class="row2"><input id="sgIn" value="0.0045060" inputmode="decimal"><input id="sgN" type="text" inputmode="decimal" autocomplete="off" min="1" max="10" value="3"></div>
       <div class="summary" id="sgOut"></div></div>
     <div class="tool wide" data-reveal id="tConst"><h2>${ic('ruler')} ثوابت فيزيائية <small class="muted">(اضغط للنسخ)</small></h2>
       <div class="consts">${CONSTS.map(([s, n, v, raw]) => `<button class="const" data-copy="${raw}" data-sfx="pop"><b>${s}</b><span>${n}</span><em class="ltr">${v}</em></button>`).join('')}</div></div>
@@ -115,7 +115,7 @@ function fitGame(w) {
 
 function propagation(w) {
   const sel = $('#ppT', w), box = $('#ppVars', w);
-  const build = () => { const p = PROP[sel.value]; box.innerHTML = p.vars.map(([id, l, v, dv]) => `<div class="pp-row"><span>${l}</span><input type="number" step="any" data-v="${id}" value="${v}"><b>±</b><input type="number" step="any" data-d="${id}" value="${dv}"></div>`).join('') + (p.note ? `<p class="muted sm">${p.note}</p>` : ''); calc(); };
+  const build = () => { const p = PROP[sel.value]; box.innerHTML = p.vars.map(([id, l, v, dv]) => `<div class="pp-row"><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-v="${id}" value="${v}"><b>±</b><input type="text" inputmode="decimal" autocomplete="off" data-d="${id}" value="${dv}"></div>`).join('') + (p.note ? `<p class="muted sm">${p.note}</p>` : ''); calc(); };
   const calc = (user) => {
     const p = PROP[sel.value], v = {}, d = {}; $$('[data-v]', box).forEach(i => v[i.dataset.v] = +i.value); $$('[data-d]', box).forEach(i => d[i.dataset.d] = +i.value);
     const val = p.f(v), parts = p.vars.map(([id, l, , , pw]) => [l, Math.abs(pw) * Math.abs(d[id] / v[id])]), rel = Math.sqrt(parts.reduce((a, [, x]) => a + x * x, 0)), mx = Math.max(...parts.map(x => x[1] ** 2)) || 1;

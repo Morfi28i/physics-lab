@@ -577,7 +577,7 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
 /* tour */
 .tour-ov { position: fixed; inset: 0; z-index: 105; }
 .tour-ov.out { opacity: 0; transition: .3s; transition-property: var(--tp); }
-.tour-spot { position: fixed; border-radius: var(--r); box-shadow: 0 0 0 9999px color-mix(in srgb, #000 62%, transparent); outline: 2px solid var(--accent); transition: .45s var(--ease-snap); transition-property: inset, top, left, width, height, border-radius, opacity; pointer-events: none; }
+.tour-spot { position: fixed; left: 0; top: 0; border-radius: var(--r); box-shadow: 0 0 0 9999px color-mix(in srgb, #000 62%, transparent); outline: 2px solid var(--accent); transition: .45s var(--ease-snap); transition-property: transform, width, height, border-radius, opacity; pointer-events: none; }
 .tour-tip { position: fixed; width: min(330px, calc(100vw - 24px)); padding: 18px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); transition: top .45s var(--ease-snap), left .45s var(--ease-snap); }
 .tour-tip.pop { animation: capPop .45s var(--ease-snap); }
 .tour-tip small { font: 700 11px var(--f-mono); color: var(--accent); } .tour-tip b { display: block; font: 700 18px var(--f-display); margin: 4px 0; } .tour-tip p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
@@ -883,3 +883,22 @@ html.rm .ib svg, html.rm #sndBtn svg { animation: none; }
 .side-list li { text-wrap: pretty; }
 
 /* Arabic script must never be letter-spaced: it breaks the joins between letters */
+#app { min-height: 100vh; min-height: 100svh; }
+/* screen-reader-only text */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* QA P-11: contrast */
+[data-theme=light] .corr-item .tag { color: color-mix(in srgb, var(--accent) 70%, #000); }
+.ep-parts { color: color-mix(in srgb, var(--muted) 82%, var(--text)); }
+.katex { color: inherit; }
+/* QA P-13: touch targets ≥ 24px everywhere, 44px for toggles */
+.ctl-tog { min-height: 44px; }
+.ctl-tog.sm { min-height: 40px; }
+.checks input { width: 20px; height: 20px; }
+input[type=range] { height: 28px; }
+/* the invisible checkbox covers its whole toggle, so the real touch area is the full row */
+.ctl-tog { position: relative; }
+.ctl-tog input { inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.checks input { width: 24px; height: 24px; }
+.prep-i input { inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+/* CLS: in RTL a box is measured from its right edge, so growing the spotlight "moved" it; anchor it top-left (it holds no text) */
+.tour-spot { direction: ltr; }

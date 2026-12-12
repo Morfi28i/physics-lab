@@ -60,8 +60,9 @@ await test('all 15 routes: no horizontal overflow on a 375 px phone, tab bar vis
 });
 
 await test('regression: choosing Light in Settings switches the theme immediately', async () => {
-  const p = await page(); await go(p, '#/');
-  await p.click('#setBtn'); await p.selectOption('[data-set=theme]', 'light');
+  // the first-visit tour opens at 1.4 s and covers the header: this test is about the theme, so start as a returning visitor
+  const p = await page(); await p.addInitScript(() => localStorage.setItem('pl:toured', 'true')); await go(p, '#/');
+  await p.waitForSelector('#setBtn', { state: 'visible' }); await p.click('#setBtn'); await p.waitForSelector('[data-set=theme]', { state: 'visible' }); await p.selectOption('[data-set=theme]', 'light');
   expect(await p.evaluate(() => document.documentElement.dataset.theme) === 'light', 'theme did not change');
   await p.selectOption('[data-set=theme]', 'dark');
   expect(await p.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'theme did not change back');
@@ -129,7 +130,7 @@ await test('regression: every page renders with reduced motion and without View 
 
 await test('sim that fails to load shows an error card, and "try again" recovers it', async () => {
   const p = await page(); let block = true;
-  await p.route('**/js/sims/wax.js', r => block ? r.abort() : r.continue());
+  await p.route(/\/js\/sims\/wax\.js(\?.*)?$/, r => block ? r.abort() : r.continue());
   await go(p, '#/exp/wax'); await p.waitForSelector('.err-card [data-retry-sim]', { timeout: 8000 });
   block = false; await p.click('[data-retry-sim]');
   await p.waitForSelector('#labHost canvas', { timeout: 8000 }); await p.context().close();

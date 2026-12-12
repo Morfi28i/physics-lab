@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pUb19GmlXlXVOGU6grgRyZE2au8DAlzkFpkAbYXjEQ8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معمل الفيزياء التفاعلي | Physics Lab Studio</title>
 <meta name="description" content="8 تجارب فيزياء عملية بتتعمل قدامك: محاكاة حقيقية، جداول قراءات، رسوم بيانية، ونسبة الخطأ — متطابقة مع ملفات المعمل.">
@@ -32,11 +35,8 @@
 <meta name="apple-mobile-web-app-title" content="معمل الفيزياء">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
-<script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('pl:theme'));d.dataset.theme=(t&&t!=='auto')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var f=JSON.parse(localStorage.getItem('pl:fs'));if(f)d.style.setProperty('--fs',f);var m=JSON.parse(localStorage.getItem('pl:motion'));if(m==='reduce')d.classList.add('rm')}catch(e){}})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" media="print" id="gfonts"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@400;600;700&display=swap"></noscript>
+<script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('pl:theme'));d.dataset.theme=(t&&t!=='auto')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var f=JSON.parse(localStorage.getItem('pl:fs'));if(f)d.style.setProperty('--fs',f);var m=JSON.parse(localStorage.getItem('pl:motion'));if(m==='reduce')d.classList.add('rm')}catch(e){}})();(function(){var g=document.getElementById('gfonts');if(!g)return;var on=function(){g.media='all'};if(g.sheet)on();else g.addEventListener('load',on)})();</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -45,7 +45,7 @@
 <div class="cursor-glow" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#/" aria-label="الرئيسية">
+  <a class="brand" href="#/">
     <span class="logo"><svg viewBox="0 0 40 40"><path class="lg-rod" d="M20 4v20"/><circle class="lg-bob" cx="20" cy="29" r="7"/></svg></span>
     <span class="brand-t"><b>معمل الفيزياء</b><small>Physics Lab Studio</small></span>
   </a>
@@ -65,7 +65,7 @@
   </nav>
   <div class="top-actions">
     <span class="net-chip" id="netChip" hidden title="مفيش نت — المعمل شغال أوفلاين">أوفلاين</span>
-    <a class="xp-chip" id="xpChip" href="#/progress" aria-label="تقدّمي"></a>
+    <a class="xp-chip" id="xpChip" href="#/progress"></a>
     <button class="ib" id="installBtn" hidden title="ثبّت كتطبيق" aria-label="ثبّت كتطبيق"><svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg></button>
     <button class="ib" id="sndBtn" title="الصوت (M)" aria-label="الأصوات" data-sfx="none"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 7.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x1" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="ib" id="setBtn" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 4.7.1-1.2-.1-1.2 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2-1.2L15.6 3h-4l-.4 2.6a8 8 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2 1.2l.4 2.6h4l.4-2.6a8 8 0 0 0 2-1.2l2.4 1 2-3.4z"/></svg></button>

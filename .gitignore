@@ -11,3 +11,6 @@ physics_lab_guide.html
 .impeccable/config.local.json
 .impeccable/hook.cache.json
 .impeccable/*.log
+
+# QA audit run artifacts
+tests/qa-audit/results-*/

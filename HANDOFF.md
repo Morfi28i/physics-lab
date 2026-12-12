@@ -79,6 +79,15 @@ PLAN.md · TASKS.md · SHORTCUTS.md · HANDOFF.md
 - `node tests/sims.test.mjs "$PWD"` — بيشغّل عرض «شاهد التجربة» لكل محاكاة في node من غير متصفح (ctx وهمي)، ويطبع الصفوف المسجلة والنتيجة ونسبة الخطأ وأي error في الرسم/العرض. ممكن تديله ids: `node tests/sims.test.mjs "$PWD" sound,surface`.
 - شغّله بعد أي تعديل في أي ملف في `js/sims/`.
 
+## الأمان والـ QA (2026-12-12)
+- **أي نص من اليوزر أو من ملف مستورد** يدخل HTML لازم يعدّي على `esc()` (في `lib.js`). القيم داخل `value="…"` كمان.
+- **CSP في `index.html`:** ممنوع `onclick=` / `onload=` جوه HTML (استخدم listeners في JS). لو غيّرت الـ inline script بتاع الثيم في `<head>` لازم تحسب الـ sha256 بتاعه من جديد وتحطه في الـ CSP، وإلا الثيم مش هيشتغل:
+  `python3 -c "import re,hashlib,base64;s=open('index.html').read();b=re.search(r'<script>(\(function.*?)</script>',s,re.S).group(1);print(base64.b64encode(hashlib.sha256(b.encode()).digest()).decode())"`
+- **KaTeX محلي** في `vendor/katex/` (0.16.11). `renderMath()` بيحمّله أول مرة صفحة فيها `$`. ماترجعش للـ CDN.
+- **الأرقام:** الخانات العددية `type="text" inputmode="decimal"`. `latinDigits()` بتحوّل ٠-٩ و ٫ و ،، و `num()` بتستخدمها.
+- **`·` جوه `\text{}` بيبوّظ KaTeX** (بيطلع أحمر). اكتب `\text{Pa}\cdot\text{s}`.
+- تست الـ QA: `node tests/qa-audit/physics.mjs` (التفاصيل في `tests/qa-audit/README.md`)، والتقرير في `QA_REPORT.md`.
+
 ## مشاكل معروفة / ملاحظات
 - لو الـ Browser pane في Claude مستخبي، الـ rAF بيتبطّأ والساعة بتمشي ببطء — ماتعتمدش على التوقيت هناك، استخدم التست.
 - الصوت (WebAudio) بيقف لوحده بعد 6 ثواني من الخبطة أو لما الصوت يخفت.

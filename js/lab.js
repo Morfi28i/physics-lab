@@ -6,7 +6,7 @@
    - recording readings into the results table, live analysis,
      charts, persistence.
    ============================================================ */
-import { $, $$, h, clamp, store, fitCanvas, palette, toast, chartSVG, renderMath, countUp, download, num, fmt, reduceMotion } from './lib.js';
+import { $, $$, h, clamp, store, fitCanvas, palette, toast, chartSVG, renderMath, countUp, download, num, fmt, reduceMotion, esc } from './lib.js';
 import { sfx, haptic, speak, stopSpeak, confettiFrom } from './sfx.js';
 import { track } from './progress.js';
 import { setMute } from './extras.js';
@@ -333,8 +333,8 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
             <button class="btn sm" data-r="csv">CSV ⬇</button>
             <button class="btn sm danger" data-r="clear">مسح</button>
           </div></div>
-        <div class="fields">${A.fields.map(f => `<label><span>${f.label}</span><input type="number" step="${f.step || 'any'}" data-f="${f.id}" value="${data.fields[f.id]}"></label>`).join('')}</div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th>${A.cols.map(c => `<th class="in">${c}</th>`).join('')}${A.derived.map(c => `<th class="dv">${c}</th>`).join('')}<th></th></tr></thead><tbody></tbody></table></div>
+        <div class="fields">${A.fields.map(f => `<label><span>${f.label}</span><input type="text" inputmode="decimal" autocomplete="off" step="${f.step || 'any'}" data-f="${f.id}" value="${esc(data.fields[f.id])}"></label>`).join('')}</div>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="جدول القراءات"><table class="tbl"><thead><tr><th>#</th>${A.cols.map(c => `<th class="in">${c}</th>`).join('')}${A.derived.map(c => `<th class="dv">${c}</th>`).join('')}<th></th></tr></thead><tbody></tbody></table></div>
         <p class="empty-tbl">لسه مفيش قراءات. سجّل من المعمل فوق ↑، أو اكتب قراءاتك الحقيقية من المعمل، أو حمّل «بيانات نموذجية».</p>
       </div>
       <div class="panel res-out">
@@ -350,7 +350,7 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
   function save() { store.set(key, data); document.dispatchEvent(new CustomEvent('lab-data', { detail: exp.id })); }
   function readFields() { const f = {}; $$('[data-f]', res).forEach(i => f[i.dataset.f] = num(i.value)); return f; }
   function renderRows(flashLast) {
-    tbody.innerHTML = data.rows.map((r, i) => `<tr class="${flashLast && i === data.rows.length - 1 ? 'new' : ''}"><td class="n">${i + 1}</td>${r.map((v, j) => `<td><input type="number" step="any" value="${isFinite(v) ? v : ''}" data-r="${i}" data-c="${j}"></td>`).join('')}${A.derived.map(() => '<td class="dv"></td>').join('')}<td><button class="x" data-del="${i}" title="حذف الصف">✕</button></td></tr>`).join('');
+    tbody.innerHTML = data.rows.map((r, i) => `<tr class="${flashLast && i === data.rows.length - 1 ? 'new' : ''}"><td class="n">${i + 1}</td>${r.map((v, j) => `<td><input type="text" inputmode="decimal" autocomplete="off" value="${isFinite(v) ? v : ''}" data-r="${i}" data-c="${j}"></td>`).join('')}${A.derived.map(() => '<td class="dv"></td>').join('')}<td><button class="x" data-del="${i}" title="حذف الصف">✕</button></td></tr>`).join('');
     $('.empty-tbl', res).hidden = data.rows.length > 0;
   }
   let lastResult = null, lastErr = null;

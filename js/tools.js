@@ -3,7 +3,7 @@
    backup) and the printable lab report.
    ============================================================ */
 import { ic } from './icons.js';
-import { $, $$, h, store, mean, std, fmt, sig, beep, toast, download, chartSVG, renderMath } from './lib.js';
+import { $, $$, h, store, mean, std, fmt, sig, beep, toast, download, chartSVG, renderMath, esc, num } from './lib.js';
 import { track } from './progress.js';
 import { sfx } from './sfx.js';
 
@@ -35,13 +35,13 @@ export function renderTools(root) {
   root.innerHTML = `<div class="tools-grid" style="padding-bottom:60px">
     <div class="tool" data-reveal><h2>⏱ ساعة إيقاف</h2><div class="sw-t" id="swT">00:00.00</div>
       <div class="sw-btns"><button class="btn primary" id="swGo">ابدأ</button><button class="btn" id="swLap">لفة</button><button class="btn" id="swRst">تصفير</button></div>
-      <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:14px">${ic('bell')} منبّه كل <input id="swInt" type="number" value="30" style="width:70px;text-align:center"> ثانية</label>
+      <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:14px">${ic('bell')} منبّه كل <input id="swInt" type="text" inputmode="decimal" autocomplete="off" value="30" style="width:70px;text-align:center"> ثانية</label>
       <ol class="sw-laps" id="swLaps"></ol></div>
     <div class="tool" data-reveal style="--d:1"><h2>⇄ محوّل الوحدات</h2><select id="uCat">${Object.keys(UNITS).map(k => `<option>${k}</option>`).join('')}</select>
-      <div class="row2" style="margin-top:8px"><input id="uVal" type="number" value="1"><select id="uFrom"></select></div><select id="uTo"></select><div class="big-out" id="uRes"></div></div>
+      <div class="row2" style="margin-top:8px"><input id="uVal" type="text" inputmode="decimal" autocomplete="off" value="1"><select id="uFrom"></select></div><select id="uTo"></select><div class="big-out" id="uRes"></div></div>
     <div class="tool" data-reveal style="--d:2"><h2>∑ إحصاء وأخطاء</h2><p style="margin:0 0 8px;color:var(--muted);font-size:14px">الصق قراءات متكررة (مسافة/فاصلة/سطر):</p><textarea id="stIn">2.01 1.98 2.03 2.00 1.99</textarea>
       <div class="row2" id="stOut" style="margin-top:10px"></div></div>
-    <div class="tool" data-reveal><h2>${ic('book')} قاموس المصطلحات</h2><input id="gQ" placeholder="ابحث…"><div class="gloss" id="gList"></div></div>
+    <div class="tool" data-reveal><h2>${ic('book')} قاموس المصطلحات</h2><input id="gQ" placeholder="ابحث…"><div class="gloss" id="gList" tabindex="0" role="region" aria-label="قائمة المصطلحات"></div></div>
     <div class="tool" data-reveal style="--d:1;grid-column:1/-1"><h2>∫ ورقة القوانين</h2><div class="formula-sheet">${FORMULAS.map(([n, f]) => `<div><b>${n}</b><div>$$${f}$$</div></div>`).join('')}</div></div>
     <div class="tool" data-reveal><h2>${ic('save')} نسخة احتياطية</h2><p style="margin:0 0 12px;color:var(--muted);font-size:14px">كل قراءاتك محفوظة في المتصفح ده. صدّرها عشان تنقلها لجهاز تاني.</p>
       <div class="sw-btns"><button class="btn primary" id="bkOut">تصدير JSON</button><label class="btn">استيراد<input type="file" id="bkIn" accept=".json" hidden></label></div></div>
@@ -70,7 +70,7 @@ export function renderTools(root) {
   $('#bkOut', root).onclick = () => { download('physics-lab-backup.json', JSON.stringify(store.all(), null, 1), 'application/json'); toast('اتصدّرت النسخة الاحتياطية'); };
   $('#bkIn', root).onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    let o; try { o = JSON.parse(await f.text()); } catch (_) { return toast('الملف مش JSON صالح', 'warn'); }
+    let o; try { o = JSON.parse((await f.text()).replace(/^\ufeff/, '')); } catch (_) { return toast('الملف مش JSON صالح', 'warn'); }
     if (!o || typeof o !== 'object' || Array.isArray(o)) return toast('ده مش ملف نسخة احتياطية من المعمل', 'warn');
     const keys = Object.keys(o).filter(k => /^[\w:.-]{1,60}$/.test(k));
     if (!keys.length) return toast('الملف فاضي', 'warn');
@@ -83,8 +83,8 @@ export function renderTools(root) {
 export function renderReport(root, EXPS, loadSim) {
   const info = store.get('report', { name: '', code: '', group: '', date: new Date().toISOString().slice(0, 10) });
   root.innerHTML = `<div class="tool report-form no-print" style="margin-bottom:24px">
-    <div class="row2"><input id="rName" placeholder="اسم الطالب" value="${info.name}"><input id="rCode" placeholder="الكود / الرقم" value="${info.code}"></div>
-    <div class="row2"><input id="rGroup" placeholder="السكشن / المجموعة" value="${info.group}"><input id="rDate" type="date" value="${info.date}"></div>
+    <div class="row2"><input id="rName" placeholder="اسم الطالب" value="${esc(info.name)}"><input id="rCode" placeholder="الكود / الرقم" value="${esc(info.code)}"></div>
+    <div class="row2"><input id="rGroup" placeholder="السكشن / المجموعة" value="${esc(info.group)}"><input id="rDate" type="date" value="${esc(info.date)}"></div>
     <div class="checks">${EXPS.map((e, i) => { const n = store.get('data:' + e.id, null)?.rows?.length || 0; return `<label><input type="checkbox" value="${i}" ${n ? 'checked' : ''}>${e.ar} <small style="color:var(--muted)">(${n})</small></label>`; }).join('')}</div>
     <div class="sw-btns"><button class="btn" id="rBuild">عرض التقرير</button><button class="btn primary" id="rPrint">${ic('printer')} طباعة / PDF</button></div>
   </div><div id="rOut"></div>`;
@@ -92,7 +92,7 @@ export function renderReport(root, EXPS, loadSim) {
   $$('input', root).forEach(i => i.addEventListener('input', save));
   const build = async () => {
     const sel = $$('.checks input:checked', root).map(c => EXPS[+c.value]); const o = $('#rOut');
-    let html = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0">تقرير معمل الفيزياء</h2><p style="margin:6px 0 0;color:var(--muted)">الاسم: <b>${$('#rName').value || '—'}</b> · الكود: <b>${$('#rCode').value || '—'}</b> · المجموعة: <b>${$('#rGroup').value || '—'}</b> · التاريخ: <b>${$('#rDate').value}</b></p></div>`;
+    let html = `<div class="card" style="margin-bottom:16px"><h2 style="margin:0">تقرير معمل الفيزياء</h2><p style="margin:6px 0 0;color:var(--muted)">الاسم: <b>${esc($('#rName').value) || '—'}</b> · الكود: <b>${esc($('#rCode').value) || '—'}</b> · المجموعة: <b>${esc($('#rGroup').value) || '—'}</b> · التاريخ: <b>${esc($('#rDate').value)}</b></p></div>`;
     for (const e of sel) {
       const sim = await loadSim(e.id); if (!sim) continue; const A = sim.analysis;
       const d = store.get('data:' + e.id, null) || { fields: {}, rows: [] };
@@ -101,7 +101,7 @@ export function renderReport(root, EXPS, loadSim) {
       html += `<div class="card" style="margin-bottom:16px;break-inside:avoid"><h2>${e.manual} — ${e.ar} <small style="color:var(--muted);font-family:var(--f-mono)">${e.en}</small></h2>
         <p><b>الهدف:</b> ${e.aim[0]}</p>
         <p style="font-size:14px;color:var(--muted)">${A.fields.map(x => `${x.label} = <b>${f[x.id]}</b>`).join(' · ')}</p>
-        <div class="tbl-wrap" style="max-height:none"><table class="tbl"><thead><tr><th>#</th>${A.cols.map(c => `<th class="in">${c}</th>`).join('')}${A.derived.map(c => `<th class="dv">${c}</th>`).join('')}</tr></thead><tbody>${d.rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map(v => `<td>${v}</td>`).join('')}${(out.derived?.[i] || []).map(v => `<td class="dv">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <div class="tbl-wrap" style="max-height:none" tabindex="0" role="region" aria-label="جدول القراءات"><table class="tbl"><thead><tr><th>#</th>${A.cols.map(c => `<th class="in">${c}</th>`).join('')}${A.derived.map(c => `<th class="dv">${c}</th>`).join('')}</tr></thead><tbody>${d.rows.map((r, i) => `<tr><td>${i + 1}</td>${r.map(v => `<td>${esc(v)}</td>`).join('')}${(out.derived?.[i] || []).map(v => `<td class="dv">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         ${out.result && isFinite(out.result.value) ? `<p style="font-size:18px;margin:14px 0 6px"><b>${out.result.label}: ${fmt(out.result.value, out.result.dp ?? 2)} ${out.result.unit}</b>${out.result.theo !== undefined ? ` — نسبة الخطأ: <b>${fmt(Math.abs(out.result.theo - out.result.value) / Math.abs(out.result.theo) * 100, 2)}%</b>` : ''}</p>` : ''}
         <div class="summary">${(out.summary || []).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
         <div class="charts">${(out.charts || []).map(c => `<figure class="chart-card"><figcaption>${c.title}</figcaption>${chartSVG(c)}</figure>`).join('')}</div></div>`;

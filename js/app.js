@@ -3,7 +3,7 @@
    Routes:  #/  ·  #/exp/<id>[/<section>]  ·  #/tools  ·  #/report  ·  #/about
    ============================================================ */
 import { ic } from './icons.js';
-import { $, $$, h, store, fitCanvas, palette, renderMath, countUp, toast, reduceMotion, clamp } from './lib.js';
+import { $, $$, h, store, fitCanvas, palette, renderMath, countUp, toast, reduceMotion, clamp, latinDigits } from './lib.js';
 import { EXPS } from './data.js';
 import { createLab } from './lab.js';
 import { renderTools, renderReport, GLOSS, FORMULAS } from './tools.js';
@@ -17,7 +17,7 @@ const app = $('#app');
 const PORTFOLIO = 'https://morfi28i.github.io/portfolio/';
 const simCache = {};
 /* a failed import is not cached (offline blip / server restart) so the retry button can load it again */
-async function loadSim(id) { if (!simCache[id]) simCache[id] = import(`./sims/${id}.js`).then(m => m.default).catch(e => { console.error('[sim load]', id, e); delete simCache[id]; return null; }); return simCache[id]; }
+async function loadSim(id) { if (!simCache[id]) simCache[id] = import(`./sims/${id}.js`).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => import(`./sims/${id}.js?retry=${Date.now()}`))).then(m => m.default).catch(e => { console.error('[sim load]', id, e); delete simCache[id]; return null; }); return simCache[id]; }
 const hueOf = e => e.hue || '#ffb547';
 let cleanup = [];
 const onCleanup = fn => cleanup.push(fn);
@@ -243,7 +243,7 @@ async function route() {
     const t = document.getElementById(raw); if (t) { t.scrollIntoView({ behavior: 'smooth' }); return; }
   }
   const [page, id, sec] = raw.split('/');
-  const go = async () => { try { await render(); } catch (err) { console.error('[route]', raw, err); app.innerHTML = `<section class="sec"><div class="wrap"><div class="card err-card" role="alert"><b>${ic('alert')} حصلت مشكلة وإحنا بنفتح الصفحة دي</b><p class="muted">جرّب تحدّث الصفحة. لو المشكلة فضلت، ارجع للرئيسية.</p><div class="row-btns"><button class="btn primary" onclick="location.reload()">حدّث الصفحة</button><a class="btn" href="#/">الرئيسية</a></div></div></div></section>`; } };
+  const go = async () => { try { await render(); } catch (err) { console.error('[route]', raw, err); app.innerHTML = `<section class="sec"><div class="wrap"><div class="card err-card" role="alert"><b>${ic('alert')} حصلت مشكلة وإحنا بنفتح الصفحة دي</b><p class="muted">جرّب تحدّث الصفحة. لو المشكلة فضلت، ارجع للرئيسية.</p><div class="row-btns"><button class="btn primary" data-reload>حدّث الصفحة</button><a class="btn" href="#/">الرئيسية</a></div></div></div></section>`; } };
   const render = async () => {
     document.title = 'معمل الفيزياء التفاعلي | Physics Lab Studio';
     if (!page || page.startsWith('#')) home();
@@ -357,10 +357,17 @@ for (const [id, f] of Object.entries(FIGS)) f.src = 'figures/' + id;
 function figHTML(id) {
   const f = FIGS[id]; if (!f) return '';
   const light = document.documentElement.dataset.theme === 'light';
-  return `<div class="anat" data-reveal><iframe class="anat-fr" data-base="${f.src}" src="${f.src}${light ? '-light' : ''}.html" title="شكل تفاعلي للتجربة" loading="lazy" style="height:${f.h}px" onload="try{this.style.height=this.contentDocument.documentElement.scrollHeight+'px'}catch(_){}"></iframe><p class="muted sm">${f.cap}</p></div>`;
+  return `<div class="anat" data-reveal><iframe class="anat-fr" data-base="${f.src}" src="${f.src}${light ? '-light' : ''}.html" title="شكل تفاعلي للتجربة" loading="lazy" style="height:${f.h}px"></iframe><p class="muted sm">${f.cap}</p></div>`;
 }
 new MutationObserver(() => { const light = document.documentElement.dataset.theme === 'light'; document.querySelectorAll('.anat-fr').forEach(fr => { const want = fr.dataset.base + (light ? '-light' : '') + '.html'; if (!fr.src.endsWith(want)) fr.src = want; }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 addEventListener('resize', () => { clearTimeout(figHTML.t); figHTML.t = setTimeout(() => document.querySelectorAll('.anat-fr').forEach(fr => { try { fr.style.height = fr.contentDocument.documentElement.scrollHeight + 'px'; } catch (_) {} }), 200); });
+
+/* no inline handlers (CSP): figure iframes size to their content, error page reload button */
+document.addEventListener('load', e => { const f = e.target; if (f.classList?.contains('anat-fr')) { try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (_) {} } }, true);
+document.addEventListener('click', e => { if (e.target.closest?.('[data-reload]')) location.reload(); });
+
+/* Arabic keyboards: «٢٫٥» becomes «2.5» in every numeric field as it is typed (capture: runs before the field's own listeners) */
+document.addEventListener('input', e => { const t = e.target; if (t.matches?.('input[inputmode=decimal]')) { const v = latinDigits(t.value); if (v !== t.value) t.value = v; } }, true);
 
 /* ============================ BOOT ============================
    Last in the file on purpose: the first route can render synchronously (reduced motion,

@@ -1,14 +1,18 @@
 /* Service worker — offline support.
-   App shell: precached (cache-first, versioned). Fonts/KaTeX CDN + PDFs: runtime cache.
+   App shell: precached (cache-first, versioned). Fonts + PDFs: runtime cache; KaTeX is self-hosted in vendor/.
    Bump VERSION whenever any app file changes so clients get the update toast. */
-const VERSION = 'pl-v2.6.3';
+const VERSION = 'pl-v2.7.3';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/app.js', './js/lib.js', './js/lab.js', './js/data.js', './js/tools.js', './js/tools2.js', './js/sfx.js', './js/progress.js', './js/learn.js', './js/viva.js', './js/extras.js', './js/icons.js',
   './js/sims/_kit.js', './js/sims/pendulum.js', './js/sims/hooke.js', './js/sims/wax.js', './js/sims/specific.js', './js/sims/cooling.js', './js/sims/viscosity.js', './js/sims/surface.js', './js/sims/sound.js',
+  './vendor/katex/katex.min.js', './vendor/katex/auto-render.min.js', './vendor/katex/katex.min.css',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'
 ];
 const RUNTIME = 'pl-runtime';
+const offlinePdf = () => new Response(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>محتاج نت</title>
+<body style="font:16px/1.8 system-ui,sans-serif;background:#0a0c0f;color:#e8eaed;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center">
+<div><h1 style="font-size:22px">الملف ده محتاج نت أول مرة</h1><p>ملفات المعمل (PDF) بتتحفظ للأوفلاين بعد أول فتحة.<br>عشان تحفظهم كلهم مرة واحدة: افتح الإعدادات ⚙ ← «نزّل الـ PDFs للاستخدام أوفلاين» وانت متصل.</p><p><a href="./" style="color:#ffb547">ارجع للمعمل</a></p></div>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => {
@@ -23,7 +27,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (req.mode === 'navigate') { e.respondWith(fetch(req).catch(() => caches.match('./index.html'))); return; }
-    if (url.pathname.endsWith('.pdf')) { e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => { const cp = res.clone(); caches.open(RUNTIME).then(c => c.put(req, cp)); return res; }))); return; }
+    if (url.pathname.endsWith('.pdf')) { e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => { const cp = res.clone(); caches.open(RUNTIME).then(c => c.put(req, cp)); return res; }).catch(() => offlinePdf()))); return; }
     // network-first for app files so a dev reload always shows the latest; cache is the offline fallback
     e.respondWith(fetch(req).then(res => { if (res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(req, cp)); } return res; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;

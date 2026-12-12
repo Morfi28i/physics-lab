@@ -20,7 +20,12 @@ export const store = {
 };
 
 /* ---------- numbers ---------- */
-export const num = v => { const n = parseFloat(v); return isNaN(n) ? NaN : n; };
+/** Arabic-Indic / Persian digits and separators → ASCII, so «٢٫٥» and «2,5» both read as 2.5 */
+export const latinDigits = v => String(v ?? '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0)
+  .replace(/[٫,]/g, '.').replace(/[٬\s]/g, '').replace(/[−–]/g, '-');
+export const num = v => { const n = parseFloat(latinDigits(v)); return isNaN(n) ? NaN : n; };
+/** escape text before it goes into an HTML/SVG template */
+export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const fmt = (x, d = 3) => (x === null || x === undefined || !isFinite(x)) ? '—' : Number(x).toFixed(d);
 export const sig = (x, s = 4) => { if (!isFinite(x)) return '—'; if (x === 0) return '0'; const d = Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x)))); return Number(x).toFixed(Math.min(d, 12)); };
 export const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
@@ -80,13 +85,13 @@ export function chartSVG(cfg) {
   const xt = niceTicks(Math.min(...xs), Math.max(...xs)), yt = niceTicks(Math.min(...ys), Math.max(...ys));
   const x0 = xt[0], x1 = xt.at(-1), y0 = yt[0], y1 = yt.at(-1);
   const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
-  let s = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${cfg.title || ''}">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(cfg.title || (cfg.ylabel && cfg.xlabel ? `رسم ${cfg.ylabel} مقابل ${cfg.xlabel}` : 'رسم بياني'))}">`;
   s += `<defs><linearGradient id="gArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".18"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`;
   yt.forEach(v => s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${tickFmt(v)}</text>`);
   xt.forEach(v => s += `<line class="grid" y1="${T}" y2="${H - B}" x1="${X(v)}" x2="${X(v)}"/><text class="tick" x="${X(v)}" y="${H - B + 17}" text-anchor="middle">${tickFmt(v)}</text>`);
   s += `<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H - B}"/><line class="axis" x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}"/>`;
-  (cfg.hlines || []).forEach(l => { if (isFinite(l.y)) s += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(l.y)}" y2="${Y(l.y)}"/><text class="ref-t" x="${W - R - 4}" y="${Y(l.y) - 6}" text-anchor="end">${l.label || ''}</text>`; });
-  (cfg.vlines || []).forEach(l => { if (isFinite(l.x)) s += `<line class="ref" y1="${T}" y2="${H - B}" x1="${X(l.x)}" x2="${X(l.x)}"/><text class="ref-t" x="${X(l.x) + 4}" y="${T + 12}">${l.label || ''}</text>`; });
+  (cfg.hlines || []).forEach(l => { if (isFinite(l.y)) s += `<line class="ref" x1="${L}" x2="${W - R}" y1="${Y(l.y)}" y2="${Y(l.y)}"/><text class="ref-t" x="${W - R - 4}" y="${Y(l.y) - 6}" text-anchor="end">${esc(l.label || '')}</text>`; });
+  (cfg.vlines || []).forEach(l => { if (isFinite(l.x)) s += `<line class="ref" y1="${T}" y2="${H - B}" x1="${X(l.x)}" x2="${X(l.x)}"/><text class="ref-t" x="${X(l.x) + 4}" y="${T + 12}">${esc(l.label || '')}</text>`; });
   cfg.series.forEach((se, si) => {
     const pts = se.pts.filter(p => isFinite(p.x) && isFinite(p.y));
     const col = se.color || `var(--d${si + 1})`;
@@ -102,8 +107,8 @@ export function chartSVG(cfg) {
     }
     pts.forEach((p, i) => s += `<circle class="pt${p.bad ? ' bad' : ''}" style="--i:${i};fill:${p.bad ? 'var(--muted)' : col}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${se.line ? 3.4 : 5}"><title>(${sig(p.x)}, ${sig(p.y)})</title></circle>`);
   });
-  s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">${cfg.xlabel}</text>`;
-  s += `<text class="lab" transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${cfg.ylabel}</text>`;
+  s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">${esc(cfg.xlabel)}</text>`;
+  s += `<text class="lab" transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${esc(cfg.ylabel)}</text>`;
   return s + '</svg>';
 }
 
@@ -208,13 +213,23 @@ export function countUp(el, to, dur = 1200, dec = 0) {
   requestAnimationFrame(tick);
 }
 export function download(name, content, type = 'text/plain') {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + content], { type: type + ';charset=utf-8' }));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([(/csv/.test(type) || /\.csv$/i.test(name) ? '﻿' : '') + content], { type: type + ';charset=utf-8' }));
   a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 800);
 }
+/* KaTeX lives in vendor/katex (no CDN: works offline and on networks that block jsDelivr)
+   and is only fetched the first time a page actually contains maths. */
+let katexP = null;
+function loadKatex() {
+  if (katexP) return katexP;
+  const base = new URL('../vendor/katex/', import.meta.url).href;
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'katex.min.css'; document.head.append(css);
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  return (katexP = add('katex.min.js').then(() => add('auto-render.min.js')).catch(e => { katexP = null; css.remove(); throw e; }));
+}
 export function renderMath(el) {
-  if (window.renderMathInElement) {
-    try { window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (_) {}
-  } else { window.addEventListener('katex-ready', () => renderMath(el), { once: true }); }
+  if (!el || !el.textContent.includes('$')) return;
+  const run = () => { try { window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (_) {} };
+  if (window.renderMathInElement) run(); else loadKatex().then(run, () => {});
 }
 
 /* ---------- audio ---------- */
