@@ -105,7 +105,7 @@ test('cooling figure: τ = (m + mC)/K for 150 g water ≈ 12 min, as in the sim'
    (js/sims/_kit.js went missing live and 4 labs failed). .nojekyll turns that off. */
 test('deploy: any _file in the site needs .nojekyll at the root', async () => {
   const { readdirSync, existsSync } = await import('node:fs');
-  const root = new URL('..', import.meta.url).pathname;
+  const root = (await import('node:url')).fileURLToPath(new URL('..', import.meta.url));
   const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'tests' ? [] : e.isDirectory() ? walk(d + e.name + '/') : [d + e.name]);
   const underscored = walk(root).filter(f => f.slice(root.length).split('/').some(part => part.startsWith('_')));
   if (underscored.length) assert.ok(existsSync(root + '.nojekyll'), `.nojekyll missing; Pages would drop: ${underscored.slice(0, 3).join(', ')}`);
