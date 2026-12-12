@@ -311,11 +311,6 @@ function chrome() {
   addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); open(); } if (e.key === 'Escape') close(); });
 }
 
-initErrorNet(); applyPrefs(); wireUI(); initPWA();
-matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyPrefs);
-chrome();
-addEventListener('hashchange', route);
-route();
 
 /* a11y: give every unlabelled form control a name (placeholder, table header or nearby title) */
 function autoLabel(root = document) {
@@ -366,3 +361,12 @@ function figHTML(id) {
 }
 new MutationObserver(() => { const light = document.documentElement.dataset.theme === 'light'; document.querySelectorAll('.anat-fr').forEach(fr => { const want = fr.dataset.base + (light ? '-light' : '') + '.html'; if (!fr.src.endsWith(want)) fr.src = want; }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 addEventListener('resize', () => { clearTimeout(figHTML.t); figHTML.t = setTimeout(() => document.querySelectorAll('.anat-fr').forEach(fr => { try { fr.style.height = fr.contentDocument.documentElement.scrollHeight + 'px'; } catch (_) {} }), 200); });
+
+/* ============================ BOOT ============================
+   Last in the file on purpose: the first route can render synchronously (reduced motion,
+   or browsers without View Transitions), so every const above (DESC, FIGS…) must exist first. */
+initErrorNet(); applyPrefs(); wireUI(); initPWA();
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyPrefs);
+chrome();
+addEventListener('hashchange', route);
+route();

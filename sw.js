@@ -1,7 +1,7 @@
 /* Service worker — offline support.
    App shell: precached (cache-first, versioned). Fonts/KaTeX CDN + PDFs: runtime cache.
    Bump VERSION whenever any app file changes so clients get the update toast. */
-const VERSION = 'pl-v2.5.0';
+const VERSION = 'pl-v2.5.1';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/app.js', './js/lib.js', './js/lab.js', './js/data.js', './js/tools.js', './js/tools2.js', './js/sfx.js', './js/progress.js', './js/learn.js', './js/viva.js', './js/extras.js', './js/icons.js',

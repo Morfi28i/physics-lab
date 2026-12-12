@@ -21,8 +21,8 @@ const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 
 const browser = await chromium.launch();
 /* fresh context per test: no shared localStorage / service worker between tests */
-async function page({ mobile = false, sw = 'block' } = {}) {
-  const ctx = await browser.newContext({ viewport: mobile ? { width: 375, height: 812 } : { width: 1280, height: 800 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: sw, locale: 'ar-EG' });
+async function page({ mobile = false, sw = 'block', reduced = false } = {}) {
+  const ctx = await browser.newContext({ reducedMotion: reduced ? 'reduce' : 'no-preference', viewport: mobile ? { width: 375, height: 812 } : { width: 1280, height: 800 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: sw, locale: 'ar-EG' });
   const p = await ctx.newPage(); p.errors = [];
   p.on('pageerror', e => p.errors.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && !/favicon|fonts\.g|ERR_INTERNET|net::/.test(m.text())) p.errors.push(m.text()); });
@@ -113,6 +113,18 @@ await test('regression: the running demo does not pull the page back while you r
   const y0 = await p.evaluate(() => scrollY); await p.waitForTimeout(7000);
   const y1 = await p.evaluate(() => scrollY);
   expect(Math.abs(y1 - y0) < 40, `page jumped from ${y0} to ${y1}`); await p.context().close();
+});
+
+await test('regression: every page renders with reduced motion and without View Transitions', async () => {
+  for (const noVT of [false, true]) {
+    const p = await page({ reduced: !noVT });
+    if (noVT) await p.addInitScript(() => { delete Document.prototype.startViewTransition; });
+    for (const r of ROUTES) {
+      await go(p, r);
+      expect(!(await p.locator('.err-card').count()), `${noVT ? 'no View Transitions' : 'reduced motion'}: ${r} shows the error page`);
+    }
+    expect(!p.errors.length, p.errors.join(' | ')); await p.context().close();
+  }
 });
 
 await test('sim that fails to load shows an error card, and "try again" recovers it', async () => {
