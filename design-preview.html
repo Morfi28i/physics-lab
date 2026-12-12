@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>نظام التصميم | معمل الفيزياء</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* preview-only layout; every colour, radius, font and easing below comes from the site's own tokens */
+  .dp { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; display: grid; gap: 36px; }
+  .dp h1 { font: 700 34px var(--f-display); margin: 0; } .dp h2 { font: 600 22px var(--f-display); margin: 0 0 14px; }
+  .dp-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw div { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--panel); opacity: 0; transform: translateY(8px); animation: dpIn .5s var(--spring) forwards; animation-delay: calc(var(--i) * 30ms); }
+  .sw i { display: block; height: 64px; background: var(--c); }
+  .sw span { display: block; padding: 8px 10px; font: 12px var(--f-mono); direction: ltr; text-align: left; }
+  .ty > * { margin: 0 0 8px; } .ty .m { font: 13px var(--f-mono); color: var(--muted); direction: ltr; text-align: left; }
+  .rad { display: flex; gap: 14px; flex-wrap: wrap; } .rad div { width: 84px; height: 84px; background: var(--panel-2); border: 1px solid var(--line-2); display: grid; place-items: end center; padding-bottom: 6px; font: 11px var(--f-mono); }
+  .mo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .mo .card { cursor: pointer; } .mo b { display: block; margin-bottom: 10px; } .mo .track { height: 6px; background: var(--line); border-radius: var(--r-pill); position: relative; }
+  .mo .dot { position: absolute; top: -5px; inset-inline-start: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); transition: inset-inline-start .8s var(--e); }
+  .mo .card.go .dot { inset-inline-start: calc(100% - 16px); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  @keyframes dpIn { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .sw div { animation: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main class="dp">
+  <div class="dp-top"><div><h1>نظام التصميم</h1><p class="muted">كل اللي هنا بيقرا من <code>css/style.css</code> نفسه، والشرح في <a href="DESIGN.md">DESIGN.md</a>.</p></div>
+    <button class="btn primary" id="th">بدّل الثيم</button></div>
+
+  <section><h2>ألوان الواجهة</h2><div class="sw" id="ui"></div></section>
+  <section><h2>ألوان الداتا والحالات</h2><div class="sw" id="data"></div></section>
+
+  <section class="card ty"><h2>الخطوط</h2>
+    <h1 style="font-family:var(--f-display)">المعمل اللي بيتعمل قدامك</h1><div class="m">--f-display · Readex Pro · 34px</div>
+    <p style="font-size:17px">كل تجربة ليها محاكاة فيزيائية حقيقية بتتحسب كل فريم.</p><div class="m">--f-body · IBM Plex Sans Arabic · 17 / 16 / 14 / 13 / 12px</div>
+    <p style="font:600 22px var(--f-mono);direction:ltr;text-align:left">T = 2π√(L/g) = 1.555 s</p><div class="m">--f-mono · JetBrains Mono · tabular-nums</div>
+  </section>
+
+  <section><h2>الزوايا</h2><div class="rad" id="rad"></div></section>
+
+  <section><h2>الحركة: دوس على الكارت</h2><div class="mo">
+    <div class="card" style="--e:var(--ease)"><b>--ease</b><div class="track"><i class="dot"></i></div></div>
+    <div class="card" style="--e:var(--spring)"><b>--spring</b><div class="track"><i class="dot"></i></div></div>
+  </div></section>
+
+  <section><h2>الكومبوننتس</h2><div class="row">
+    <button class="btn primary">زرار أساسي</button><button class="btn">زرار عادي</button><button class="btn danger">زرار خطر</button>
+    <button class="btn" id="t1">Toast نجاح</button><button class="btn" id="t2">Toast تحذير</button></div>
+    <div class="card err-card" style="margin-top:14px"><b>⚠ مثال لحالة خطأ</b><p class="muted">رسالة بسيطة من غير تفاصيل تقنية + زرار تصرّف.</p><button class="btn primary">جرّب تاني</button></div>
+  </section>
+  <p class="muted sm">Designed &amp; developed by <a href="https://morfi28i.github.io/portfolio/">Morfi</a></p>
+</main>
+<script type="module">
+  import { toast } from './js/lib.js';
+  const UI = ['bg', 'bg-2', 'panel', 'panel-2', 'line-2', 'text', 'muted', 'accent', 'accent-soft'], DATA = ['d1', 'd2', 'd3', 'd4', 'ok', 'warn', 'bad'];
+  const paint = () => {
+    const cs = getComputedStyle(document.documentElement);
+    for (const [id, list] of [['ui', UI], ['data', DATA]])
+      document.getElementById(id).innerHTML = list.map((t, i) => `<div style="--i:${i}"><i style="--c:var(--${t})"></i><span>--${t}<br>${cs.getPropertyValue('--' + t).trim()}</span></div>`).join('');
+  };
+  document.getElementById('rad').innerHTML = ['xs', 's', 'sm', 'm', '', 'l', 'pill'].map(r => `<div style="border-radius:var(--r${r ? '-' + r : ''})">--r${r ? '-' + r : ''}</div>`).join('');
+  document.getElementById('th').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'light' ? 'dark' : 'light'; paint(); };
+  document.querySelectorAll('.mo .card').forEach(c => c.onclick = () => c.classList.toggle('go'));
+  document.getElementById('t1').onclick = () => toast('اتسجلت القراءة', 'ok');
+  document.getElementById('t2').onclick = () => toast('مفيش قراءة دلوقتي', 'warn');
+  paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل الفيزياء التفاعلي | Physics Lab Studio</title>
+<meta name="description" content="8 تجارب فيزياء عملية بتتعمل قدامك: محاكاة حقيقية، جداول قراءات، رسوم بيانية، ونسبة الخطأ — متطابقة مع ملفات المعمل.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="author" content="Morfi">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="معمل الفيزياء التفاعلي">
+<meta property="og:title" content="معمل الفيزياء التفاعلي — 8 تجارب بتتعمل قدامك">
+<meta property="og:description" content="محاكاة حية لتجارب معمل الفيزياء العملي: البندول، هوك، الحرارة النوعية، اللزوجة، التوتر السطحي، سرعة الصوت وغيرها — مع جداول وجرافات ونسبة الخطأ وفلاش كاردز وامتحان تجريبي.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"معمل الفيزياء التفاعلي","alternateName":"Physics Lab Studio","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Any (web, Android, iOS, desktop)","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"educationalLevel":"University","learningResourceType":"Interactive simulation","about":["Simple pendulum","Hooke's law","Specific heat","Newton's law of cooling","Viscosity","Surface tension","Speed of sound"],"author":{"@type":"Person","name":"Morfi","url":"https://morfi28i.github.io/portfolio/"}}</script>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="معمل الفيزياء">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('pl:theme'));d.dataset.theme=(t&&t!=='auto')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var f=JSON.parse(localStorage.getItem('pl:fs'));if(f)d.style.setProperty('--fs',f);var m=JSON.parse(localStorage.getItem('pl:motion'));if(m==='reduce')d.classList.add('rm')}catch(e){}})()</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app">تخطي للمحتوى</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="الرئيسية">
+    <span class="logo"><svg viewBox="0 0 40 40"><path class="lg-rod" d="M20 4v20"/><circle class="lg-bob" cx="20" cy="29" r="7"/></svg></span>
+    <span class="brand-t"><b>معمل الفيزياء</b><small>Physics Lab Studio</small></span>
+  </a>
+  <nav class="top-nav" aria-label="القائمة">
+    <a href="#/" data-nav="home">الرئيسية</a>
+    <div class="dd">
+      <button class="dd-btn" aria-haspopup="true">التجارب <span>▾</span></button>
+      <div class="dd-menu" id="expMenu"></div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" aria-haspopup="true" data-nav="learn">ذاكر <span>▾</span></button>
+      <div class="dd-menu"><a href="#/learn"><i><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></i>فلاش كاردز</a><a href="#/exam"><i><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></i>امتحان تجريبي</a><a href="#/progress"><i><svg class="icn" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></svg></i>تقدّمي وإنجازاتي</a></div>
+    </div>
+    <a href="#/tools" data-nav="tools">الأدوات</a>
+    <a href="#/report" data-nav="report">التقرير</a>
+    <a href="#/about" data-nav="about">عن المطوّر</a>
+  </nav>
+  <div class="top-actions">
+    <span class="net-chip" id="netChip" hidden title="مفيش نت — المعمل شغال أوفلاين">أوفلاين</span>
+    <a class="xp-chip" id="xpChip" href="#/progress" aria-label="تقدّمي"></a>
+    <button class="ib" id="installBtn" hidden title="ثبّت كتطبيق" aria-label="ثبّت كتطبيق"><svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM4 18h16v2H4z"/></svg></button>
+    <button class="ib" id="sndBtn" title="الصوت (M)" aria-label="الأصوات" data-sfx="none"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 7.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x1" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="ib" id="setBtn" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 4.7.1-1.2-.1-1.2 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2-1.2L15.6 3h-4l-.4 2.6a8 8 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2 1.2l.4 2.6h4l.4-2.6a8 8 0 0 0 2-1.2l2.4 1 2-3.4z"/></svg></button>
+    <button class="ib" id="searchBtn" title="بحث (/)" aria-label="بحث"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg></button>
+    <button class="ib" id="themeBtn" title="المظهر (T)" aria-label="تبديل المظهر" data-sfx="toggle"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="ib menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+  <div class="progress-line" id="scrollLine"></div>
+  <div class="route-bar" id="routeBar"></div>
+</header>
+
+<main id="app" tabindex="-1"><noscript><div class="wrap" style="padding:40px 0"><h1>معمل الفيزياء التفاعلي</h1><p>محاكاة حية لثماني تجارب فيزياء عملية: البندول البسيط، قانون هوك، درجة تجمد الشمع، الحرارة النوعية، قانون نيوتن للتبريد، معامل اللزوجة، التوتر السطحي، وسرعة الصوت بالأنبوبة المغلقة. المعمل محتاج تفعيل JavaScript عشان يشتغل.</p></div></noscript></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b>معمل الفيزياء التفاعلي</b><p>8 تجارب • محاكاة حقيقية • متطابق مع ملفات المعمل (PDF)</p></div>
+    <p class="credit">Designed &amp; developed by <a href="https://morfi28i.github.io/portfolio/" target="_blank" rel="noopener">Morfi</a></p>
+  </div>
+</footer>
+
+<div class="search-ov" id="searchOv" hidden>
+  <div class="search-box"><input id="searchIn" type="search" placeholder="ابحث في التجارب والقوانين والمصطلحات…" autocomplete="off"><div id="searchRes"></div></div>
+</div>
+<nav class="tabbar" aria-label="تنقل سريع">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg><span>الرئيسية</span></a>
+  <a href="#/#experiments" data-nav="exp"><svg viewBox="0 0 24 24"><path d="M9 3h6v2h-1v4.6l5.6 9.4A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3L10 9.6V5H9z"/></svg><span>التجارب</span></a>
+  <a href="#/learn" data-nav="learn"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm15 2h1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8v-1h11z"/></svg><span>ذاكر</span></a>
+  <a href="#/tools" data-nav="tools"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L3 18l3 3 6.4-6.4a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.3-.6-.6-2.3z"/></svg><span>الأدوات</span></a>
+  <a href="#/progress" data-nav="progress"><svg viewBox="0 0 24 24"><path d="M12 2 9.5 8.5 3 9.3l4.9 4.3L6.5 20 12 16.8 17.5 20l-1.4-6.4L21 9.3l-6.5-.8z"/></svg><span>تقدّمي</span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

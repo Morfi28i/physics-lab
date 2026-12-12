@@ -1,0 +1,8 @@
+# local tooling — never published
+.claude/
+.DS_Store
+node_modules/
+# raw recordings and the old single-file site (kept locally as reference)
+media/.raw/
+media/*.webm
+physics_lab_guide.html

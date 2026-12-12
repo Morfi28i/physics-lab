@@ -1,0 +1,11 @@
+{
+  "$source": "css/style.css :root + [data-theme=light] — keep in sync (DESIGN.md)",
+  "color": {
+    "dark":  { "bg": "#0a0c0f", "bg-2": "#0e1115", "panel": "#12161b", "panel-2": "#171c23", "line": "rgba(255,255,255,.08)", "line-2": "rgba(255,255,255,.14)", "text": "#e9edf1", "muted": "#8c97a4", "accent": "#ffb547", "accent-ink": "#1a1206", "ink-on": "#0d0f12", "d1": "#4cc9f0", "d2": "#ff5d73", "d3": "#7cf29c", "d4": "#b18cff", "ok": "#7cf29c", "warn": "#ffb547", "bad": "#ff5d73" },
+    "light": { "bg": "#f5f3ee", "bg-2": "#efece5", "panel": "#ffffff", "panel-2": "#f8f7f3", "line": "rgba(20,22,26,.09)", "line-2": "rgba(20,22,26,.16)", "text": "#16181c", "muted": "#545c67", "accent": "#a65800", "accent-ink": "#ffffff", "ink-on": "#0d0f12", "d1": "#0a8fbf", "d2": "#e0314c", "d3": "#177a41", "d4": "#7a4fe0", "ok": "#177a41", "warn": "#a65800", "bad": "#c4243e" }
+  },
+  "font": { "display": "Readex Pro", "body": "IBM Plex Sans Arabic", "mono": "JetBrains Mono", "base": "16px × --fs", "scale": [11, 12, 13, 14, 15, 16, 17, 22, 34, 38] },
+  "radius": { "xs": 6, "s": 10, "sm": 12, "m": 14, "base": 18, "l": 24, "pill": 99 },
+  "motion": { "ease": "cubic-bezier(.2,.8,.2,1)", "spring": "cubic-bezier(.34,1.56,.64,1)", "durations": [0.25, 0.3, 0.45, 0.5, 0.8] },
+  "breakpoints": { "tablet-land": 1020, "tabbar": 820, "mobile": 600 }
+}

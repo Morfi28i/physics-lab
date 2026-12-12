@@ -1,0 +1,28 @@
+{
+  "name": "معمل الفيزياء التفاعلي — Physics Lab Studio",
+  "short_name": "معمل الفيزياء",
+  "description": "8 تجارب فيزياء عملية بتتعمل قدامك: محاكاة حقيقية، جداول قراءات، رسوم بيانية، فلاش كاردز وامتحانات — بيشتغل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "فلاش كاردز", "url": "./#/learn", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "امتحان تجريبي", "url": "./#/exam", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الأدوات", "url": "./#/tools", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
