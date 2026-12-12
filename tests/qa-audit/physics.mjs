@@ -187,9 +187,9 @@ console.log('QA — physics lab @ ' + BASE);
   }
   S.rec('8-responsive', `no horizontal scroll on ${VIEWPORTS.length} viewports × ${ROUTES.length} routes`, bad.length ? 'fail' : 'ok', bad.slice(0, 8));
   S.rec('8-responsive', 'no tap target under 24×24 px on a 375 px phone (WCAG 2.5.8)', Object.keys(tiny).length ? 'warn' : 'ok', tiny);
-  const p = await S.page({ viewport: { width: 375, height: 812 }, init: toured });
-  const t44 = {}; for (const r of ['#/', '#/exp/pendulum', '#/tools', '#/learn']) { await go(p, r, 700); t44[r] = (await smallTargets(p, 44)).length; }
-  S.rec('8-responsive', 'tap targets at least 44×44 px on a phone (best practice)', Object.values(t44).some(n => n > 0) ? 'warn' : 'ok', t44);
+  const p = await S.page({ viewport: { width: 375, height: 812 }, init: toured, ctx: { isMobile: true, hasTouch: true } }); // a real phone: touch pointer
+  const t44 = {}; const t44list = {}; for (const r of ['#/', '#/exp/pendulum', '#/tools', '#/learn']) { await go(p, r, 700); const l = await smallTargets(p, 44); t44[r] = l.length; if (l.length) t44list[r] = l.slice(0, 6); }
+  S.rec('8-responsive', 'tap targets at least 44×44 px on a phone (best practice)', Object.values(t44).some(n => n > 0) ? 'warn' : 'ok', Object.keys(t44list).length ? t44list : t44);
   await p.context().close();
   // 200% zoom ≈ 640 css px wide on a 1280 screen
   const z = await S.page({ viewport: { width: 640, height: 400 }, init: toured }); const zb = [];

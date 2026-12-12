@@ -902,3 +902,18 @@ input[type=range] { height: 28px; }
 .prep-i input { inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 /* CLS: in RTL a box is measured from its right edge, so growing the spotlight "moved" it; anchor it top-left (it holds no text) */
 .tour-spot { direction: ltr; }
+
+/* touch screens: every control is at least 44px tall (Apple/Google guideline).
+   Header icon buttons keep their 34px look; an invisible ring grows their tap area to 44px. */
+@media (pointer: coarse) {
+  .top-nav a, .dd-btn, .brand, .crumbs a, .pill, .subnav a, .seg button, .lab-tools .ib, .btn,
+  select, .fields input, .ctl-sel select, .speed select { min-height: 44px; }
+  .crumbs a, .subnav a, .seg button, .top-nav a { display: inline-flex; align-items: center; }
+  input[type=range] { height: 44px; }
+  .tool input, .ctl-tog.sm { min-height: 44px; }
+  .lab-tools .ib { min-width: 44px; }
+  .top-actions .ib, .xp-chip { position: relative; }
+  .top-actions .ib::after, .xp-chip::after { content: ''; position: absolute; inset: -5px; }
+}
+/* left:50% leaves only half the screen to shrink-fit into: size to content instead */
+.update-bar { width: max-content; max-width: calc(100vw - 24px); }

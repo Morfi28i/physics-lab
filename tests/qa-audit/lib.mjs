@@ -69,7 +69,12 @@ export const smallTargets = (p, min = 44) => p.evaluate(min => {
     const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
     if (!r.width || cs.visibility === 'hidden' || e.closest('[hidden],[aria-hidden=true]')) return;
     if (e.matches('a') && getComputedStyle(e).display === 'inline' && e.closest('p, li, .prose')) return; // inline text links are exempt (WCAG 2.5.8)
-    if (r.width < min || r.height < min) out.push((e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ` ${Math.round(r.width)}×${Math.round(r.height)}`);
+    // an absolutely positioned ::after with negative inset is an invisible tap ring: count the area it adds
+    const af = getComputedStyle(e, '::after'); let w = r.width, h = r.height;
+    if (af.content !== 'none' && af.position === 'absolute') { const t = -parseFloat(af.top) || 0, l = -parseFloat(af.left) || 0; if (t > 0) h += 2 * t; if (l > 0) w += 2 * l; }
+    const lab = e.matches('input') && e.closest('label'); // the whole label is the target of its checkbox
+    if (lab) { const lr = lab.getBoundingClientRect(); if (lr.width >= min && lr.height >= min) return; }
+    if (w < min || h < min) out.push((e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : '')) + ` ${Math.round(r.width)}×${Math.round(r.height)}`);
   });
   return out;
 }, min);

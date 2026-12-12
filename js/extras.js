@@ -48,7 +48,7 @@ export function initPWA() {
   addEventListener('pl:storage-full', () => toast('مساحة التخزين في المتصفح مليانة — صدّر نسخة احتياطية من الأدوات وامسح الحاجات القديمة', 'warn'));
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').then(reg => {
-      const ask = w => { const t = h(`<div class="update-bar" role="status"><span>✨ في نسخة جديدة من المعمل</span><button class="btn sm primary">حدّث دلوقتي</button></div>`); document.body.append(t); $('button', t).onclick = () => { w.postMessage('skip'); t.remove(); }; };
+      const ask = w => { $$('.update-bar').forEach(old => old.remove()); const t = h(`<div class="update-bar" role="status"><span>✨ في نسخة جديدة من المعمل</span><button class="btn sm primary">حدّث دلوقتي</button></div>`); document.body.append(t); $('button', t).onclick = () => { w.postMessage('skip'); t.remove(); }; };
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
       reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); }); });
     }).catch(() => {});
@@ -136,6 +136,7 @@ export function shortcutsSheet() {
 /* ---------------- first-visit tour ---------------- */
 export function tour(force) {
   if (!force && store.get('toured', false)) return;
+  if ($('.tour-ov')) return; // already open (e.g. came back to the home page mid-tour)
   const steps = [
     ['.hero h1', 'أهلاً بيك في معمل الفيزياء 👋', 'التمان تجارب بتاعة المادة شغالين هنا بمحاكاة حقيقية — تتفرج عليهم أو تعملهم بإيدك.'],
     ['.exp-grid .exp-card', 'اختار تجربة', 'كل كارت بيوريك التجربة شغالة. جوه هتلاقي المعمل، الحسابات، النظرية، أسئلة الشفوي واختبار.'],
