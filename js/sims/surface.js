@@ -8,6 +8,8 @@ const LIQ = {
   hg: { name: 'زئبق (θ ≈ 140°)', g: 485, rho: 13.53, th: 140, col: [190, 196, 205] }
 };
 const RADII = [0.025, 0.035, 0.05, 0.075, 0.1], G = 980;
+// the demo slides P.ri between tubes, so it can be fractional for a moment: always use the nearest real tube
+const tubeIx = s => Math.min(RADII.length - 1, Math.max(0, Math.round(+s.P.ri || 0)));
 const heq = (P, r) => { const L = LIQ[P.liq]; return 2 * L.g * Math.cos(L.th * Math.PI / 180) / (L.rho * G * r); };
 
 export default {
@@ -33,18 +35,18 @@ export default {
       s.hv[i] += a * dt; s.h[i] += s.hv[i] * dt;
     });
   },
-  settled(s) { const i = +s.P.ri; return s.d >= 1 && Math.abs(s.h[i] - heq(s.P, RADII[i])) < .02 && Math.abs(s.hv[i]) < .03; },
+  settled(s) { const i = tubeIx(s); return s.d >= 1 && Math.abs(s.h[i] - heq(s.P, RADII[i])) < .02 && Math.abs(s.hv[i]) < .03; },
   canRecord(s) { return this.settled(s); },
   record(s) {
     if (!this.settled(s)) return { error: s.d < 1 ? 'اغمس الأنابيب الأول' : 'استنى العمود يثبت' };
-    const i = +s.P.ri; return { row: [RADII[i], Math.round((s.h[i] + gauss(.03)) * 100) / 100], msg: `h = ${fmt(s.h[i], 2)} cm` };
+    const i = tubeIx(s); return { row: [RADII[i], Math.round((s.h[i] + gauss(.03)) * 100) / 100], msg: `h = ${fmt(s.h[i], 2)} cm` };
   },
   hud(s) {
-    const i = +s.P.ri, he = heq(s.P, RADII[i]);
+    const i = tubeIx(s), he = heq(s.P, RADII[i]);
     return [['r', RADII[i] + ' cm'], ['h', fmt(s.h[i], 2) + ' cm', this.settled(s) ? 'ok' : s.d >= 1 ? 'live' : ''], ['h (Jurin)', fmt(he, 2) + ' cm']];
   },
   draw(ctx, s, v) {
-    const { P } = v, L = LIQ[s.P.liq], [cr, cg, cb] = L.col, sel = +s.P.ri;
+    const { P } = v, L = LIQ[s.P.liq], [cr, cg, cb] = L.col, sel = tubeIx(s);
     const base = v.h - 40, bw = Math.min(420, v.w * .5), bx = v.w * .36 - bw / 2, ys = base - 110;
     const sc = Math.min(42, (ys - 90) / 6.4);
     // beaker + liquid

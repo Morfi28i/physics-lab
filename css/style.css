@@ -917,3 +917,30 @@ input[type=range] { height: 28px; }
 }
 /* left:50% leaves only half the screen to shrink-fit into: size to content instead */
 .update-bar { width: max-content; max-width: calc(100vw - 24px); }
+
+/* ---------- lab on phones: nothing sits on top of the experiment ----------
+   canvas alone → a strip with the time + readouts → the step text; one row of main tools, the rest behind ⋯ */
+.tools-extra { display: contents; }
+.tools-more { display: none; }
+@media (max-width: 600px) {
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) {
+    display: grid; grid-template-columns: auto 1fr; grid-template-areas: "cv cv" "clock hud" "cap cap";
+    min-height: 0; align-items: start; gap: 10px; padding-bottom: 12px;
+  }
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) .stage { position: relative; inset: auto; grid-area: cv; height: min(62vh, 400px); border-bottom: 1px solid var(--line); }
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) .clock { position: static; grid-area: clock; margin-right: 12px; height: 30px; align-items: center; }
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) .hud { position: static; grid-area: hud; max-width: none; margin-left: 12px; justify-content: flex-start; }
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) .caption { position: static; grid-area: cap; margin: 0 12px; backdrop-filter: none; background: var(--panel-2); }
+  .lab:not(.pseudo-full) .stage-wrap:not(:fullscreen) .hud:empty { display: none; }
+
+  .lab-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lab-bar .seg { display: flex; }
+  .lab-bar .seg button { flex: 1; justify-content: center; }
+  .lab-tools { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  .tools-more { display: inline-grid; }
+  .tools-extra { display: none; }
+  .lab.more-open .tools-extra { display: flex; gap: 6px; position: absolute; z-index: 6; inset-inline-end: 0; top: calc(100% + 8px); padding: 6px; border-radius: var(--r-m); background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+  .lab-tools { position: relative; }
+  .lab.more-open .tools-more { background: var(--accent-soft); color: var(--accent); }
+  .speed { padding: 0 8px; }
+}

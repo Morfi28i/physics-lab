@@ -6,7 +6,7 @@ const deg = r => r * 180 / Math.PI, rad = d => d * Math.PI / 180;
 
 export default {
   speeds: [0.25, 0.5, 1, 2, 4, 8], defaultSpeed: 1, maxDt: 1 / 600, forces: true,
-  recordHint: 'اسحب الكرة بالماوس أو استخدم «اترك الكرة»، بعدين «عُدّ 10 اهتزازات» وسجّل.',
+  recordHint: 'اسحب الكرة أو استخدم «اترك الكرة»، بعدين «عُدّ 10 اهتزازات» وسجّل.',
   controls: [
     { id: 'l', type: 'range', label: 'طول الخيط l', min: 20, max: 120, step: 1, value: 50, unit: 'cm' },
     { id: 'r', type: 'range', label: 'نصف قطر الكرة r', min: 0.5, max: 2.5, step: 0.05, value: 1.0, unit: 'cm', fmt: v => (+v).toFixed(2) },
@@ -113,7 +113,7 @@ export default {
     text(ctx, fmt(el, 2) + 's', cx, cy + 14, { size: 10, color: P.text });
     text(ctx, `${c.n}/10`, cx, cy - 12, { size: 10, color: c.run ? P.d3 : P.muted });
     if (c.armed && !c.run) text(ctx, 'مستني أول مرور بنقطة الاتزان…', cx + 54, cy, { size: 11, color: P.accent, align: 'left', font: 'IBM Plex Sans Arabic' });
-    if (!s.released) text(ctx, '⇠ اسحب الكرة بالماوس ⇢', g.px, g.by + g.br + 24, { size: 12, color: P.muted, font: 'IBM Plex Sans Arabic' });
+    if (!s.released) text(ctx, '⇠ اسحب الكرة ⇢', g.px, g.by + g.br + 24, { size: 12, color: P.muted, font: 'IBM Plex Sans Arabic' });
   },
   async demo(L) {
     L.speed(1);

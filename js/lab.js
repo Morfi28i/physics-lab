@@ -20,10 +20,12 @@ const ICON = {
   rec: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>',
   snd: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12.5-1.5a6 6 0 0 1 0 9l-1.4-1.4a4 4 0 0 0 0-6.2z"/></svg>',
   cam: '<svg viewBox="0 0 24 24"><path d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
   vid: '<svg viewBox="0 0 24 24"><path d="M4 6h11a2 2 0 0 1 2 2v1.5l4-2.5v10l-4-2.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>',
   mute: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12 .4 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg>'
 };
 
+const MIN_W = 450; // css px the experiment drawings need; narrower stages are scaled down
 class Cancel extends Error {}
 
 export function createLab({ exp, sim, stageHost, resultsHost }) {
@@ -52,9 +54,12 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
         <label class="speed" title="سرعة الزمن">⏱<select data-t="speed">${speeds.map(s => `<option value="${s}" ${s === lab.speed ? 'selected' : ''}>×${s}</option>`).join('')}</select></label>
         ${sim.forces ? `<button class="ib on" data-t="vec" title="إظهار القوى/المتجهات">${ICON.vec}</button>` : ''}
         ${sim.sound ? `<button class="ib" data-t="snd" title="الصوت">${store.get('mute', false) ? ICON.mute : ICON.snd}</button>` : ''}
-        <button class="ib" data-t="snap" title="صوّر المعمل PNG (S)">${ICON.cam}</button>
-        <button class="ib" data-t="vid" title="سجّل فيديو للمحاكاة">${ICON.vid}<span class="rec-t"></span></button>
-        <button class="ib" data-t="full" title="ملء الشاشة">${ICON.full}</button>
+        <button class="ib tools-more" data-t="more" title="أدوات تانية" aria-label="أدوات تانية: صورة، فيديو، ملء الشاشة" aria-expanded="false">${ICON.more}</button>
+        <span class="tools-extra">
+          <button class="ib" data-t="snap" title="صوّر المعمل PNG (S)" aria-label="صورة">${ICON.cam}</button>
+          <button class="ib" data-t="vid" title="سجّل فيديو للمحاكاة" aria-label="فيديو">${ICON.vid}<span class="rec-t"></span></button>
+          <button class="ib" data-t="full" title="ملء الشاشة" aria-label="ملء الشاشة">${ICON.full}</button>
+        </span>
       </div>
     </div>
     <div class="lab-main">
@@ -149,11 +154,14 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
   const onMute = ev => { if (!root.isConnected) return document.removeEventListener('pl:mute', onMute); const b = $('[data-t=snd]', root); if (b) b.innerHTML = ev.detail ? ICON.mute : ICON.snd; sim.onMute && sim.onMute(lab.s, ev.detail); };
   document.addEventListener('pl:mute', onMute);
   root.addEventListener('click', e => {
-    const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return;
+    const t = e.target.closest('[data-t]')?.dataset.t;
+    if (t !== 'more' && root.classList.contains('more-open')) { root.classList.remove('more-open'); $('[data-t=more]', root).setAttribute('aria-expanded', 'false'); } // the ⋯ menu closes after a pick or a tap elsewhere
+    if (!t) return;
     if (t === 'play') setRunning(!lab.running);
     if (t === 'reset') { stopDemo(); reset(); if (lab.mode === 'watch') showStart(); }
     if (t === 'vec') { lab.showForces = !lab.showForces; e.target.closest('button').classList.toggle('on', lab.showForces); }
     if (t === 'snd') setMute(!store.get('mute', false));
+    if (t === 'more') { const open = root.classList.toggle('more-open'); e.target.closest('button').setAttribute('aria-expanded', open); }
     if (t === 'full') toggleFull();
     if (t === 'snap') snapshot();
     if (t === 'vid') toggleVideo(e.target.closest('button'));
@@ -290,8 +298,10 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
       }
     }
     if (visible) {
-      const { ctx, w, h: hh } = fitCanvas(cv);
-      ctx.clearRect(0, 0, w, hh);
+      const { ctx, w: cw, h: ch } = fitCanvas(cv);
+      ctx.clearRect(0, 0, cw, ch);
+      // narrow phones: the sims are laid out for ≥ MIN_W px, so draw at that width and scale down (nothing gets cut off)
+      const k = stageScale(cw), w = cw / k, hh = ch / k; if (k !== 1) ctx.scale(k, k);
       sim.draw(ctx, lab.s, { w, h: hh, P: lab.pal || (lab.pal = palette()), t: now / 1000, forces: lab.showForces, lab });
       if (now - hudT > 120) {
         hudT = now; const items = sim.hud ? sim.hud(lab.s, lab) : [];
@@ -302,12 +312,13 @@ export function createLab({ exp, sim, stageHost, resultsHost }) {
     }
     requestAnimationFrame(frame);
   }
+  function stageScale(cssW) { return cssW < MIN_W ? cssW / MIN_W : 1; }
   const fmtTime = t => t < 120 ? t.toFixed(1) + ' s' : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} min`;
   new MutationObserver(() => lab.pal = null).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* pointer → sim */
   if (sim.pointer) {
-    const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
+    const pos = e => { const r = cv.getBoundingClientRect(), k = stageScale(r.width); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k, w: r.width / k, h: r.height / k }; };
     cv.addEventListener('pointerdown', e => { if (lab.mode !== 'diy') return; const p = pos(e); if (sim.pointer.down(lab.s, p, lab)) { cv.setPointerCapture(e.pointerId); cv.classList.add('grab'); } });
     cv.addEventListener('pointermove', e => { const p = pos(e); if (cv.hasPointerCapture(e.pointerId)) sim.pointer.move(lab.s, p, lab); else cv.style.cursor = (lab.mode === 'diy' && sim.pointer.hover && sim.pointer.hover(lab.s, p)) ? 'grab' : ''; });
     cv.addEventListener('pointerup', e => { if (cv.hasPointerCapture(e.pointerId)) { cv.releasePointerCapture(e.pointerId); cv.classList.remove('grab'); sim.pointer.up(lab.s, pos(e), lab); refreshActions(); } });

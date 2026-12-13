@@ -75,7 +75,7 @@ export default {
     // thermometer dipped in the water
     ctx.strokeStyle = P.dark ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.55)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + cw * .7, cy - 90); ctx.lineTo(cx + cw * .7, cy + ch - 20); ctx.stroke();
     ctx.fillStyle = '#ff4d5e'; ctx.beginPath(); ctx.arc(cx + cw * .7, cy + ch - 18, 4, 0, 7); ctx.fill();
-    thermometer(ctx, v.w - 56, 60, base - 120, s.T, 10, 100, { P, w: 16 });
+    thermometer(ctx, v.w - 76, 60, base - 120, s.T, 10, 100, { P, w: 16 });
     // live plots
     if (s.phase === 'cool') {
       const xm = Math.max(20, Math.ceil(s.tc / 60 / 10) * 10);

@@ -68,7 +68,8 @@ export default {
   draw(ctx, s, v) {
     const { P } = v, base = v.h - 60, m = MAT[s.P.mat];
     // boiler on hot plate (left)
-    const bx = v.w * .5 - 240, bw = 120, bh = 160, by = base - 36 - bh;
+    const bx = Math.max(30, v.w * .5 - 240), bw = 120, // never off the left edge on narrow stages
+      bh = 160, by = base - 36 - bh;
     hotplate(ctx, bx - 20, base - 30, bw + 40, s.boiler ? .9 : 0, P);
     const gb = ctx.createLinearGradient(bx, 0, bx + bw, 0); gb.addColorStop(0, '#6b3b17'); gb.addColorStop(.5, '#d98c4a'); gb.addColorStop(1, '#6b3b17');
     ctx.fillStyle = gb; roundRect(ctx, bx, by, bw, bh, 12); ctx.fill();

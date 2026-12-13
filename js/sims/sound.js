@@ -9,7 +9,7 @@ const amp = (P, L) => { const lam = vAir(+P.T) * 100 / +P.F, Le = +L + 0.3 * +P.
 
 export default {
   speeds: [1], defaultSpeed: 1, maxDt: 1 / 60, sound: true,
-  recordHint: 'اخبط الشوكة، وحرّك مستوى المية (أو اسحبه بالماوس) لحد ما الصوت يبقى أعلى ما يمكن، وسجّل L.',
+  recordHint: 'اخبط الشوكة، وحرّك مستوى المية (أو اسحبه بإيدك) لحد ما الصوت يبقى أعلى ما يمكن، وسجّل L.',
   controls: [
     { id: 'F', type: 'select', label: 'الشوكة الرنانة F', value: 512, options: FORKS.map(f => [f, `${f} Hz`]) },
     { id: 'L', type: 'range', label: 'طول عمود الهوا L', min: 3, max: 90, step: 0.1, value: 10, unit: 'cm', fmt: x => (+x).toFixed(1) },
@@ -83,7 +83,7 @@ export default {
     // node / antinode labels
     text(ctx, 'N (عقدة)', tx + tw / 2 + 10, wy, { size: 10, color: P.d1, align: 'left', font: 'IBM Plex Sans Arabic' });
     ctx.setLineDash([3, 3]); ctx.strokeStyle = P.d2; ctx.beginPath(); ctx.moveTo(tx - tw / 2 - 10, top - e * sc); ctx.lineTo(tx + tw / 2 + 10, top - e * sc); ctx.stroke(); ctx.setLineDash([]);
-    text(ctx, 'A (بطن) فوق الفتحة بـ e ≈ 0.3d', tx - tw / 2 - 14, top - e * sc - 10, { size: 10, color: P.d2, align: 'right', font: 'IBM Plex Sans Arabic' });
+    text(ctx, v.w < 560 ? 'A (بطن) · e ≈ 0.3d' : 'A (بطن) فوق الفتحة بـ e ≈ 0.3d', tx - tw / 2 - 14, top - e * sc - 10, { size: 10, color: P.d2, align: 'right', font: 'IBM Plex Sans Arabic' });
     // L bracket
     const bx = tx - tw / 2 - 30; ctx.strokeStyle = P.text; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + 6, top); ctx.lineTo(bx, top); ctx.lineTo(bx, wy); ctx.lineTo(bx + 6, wy); ctx.stroke();
     text(ctx, `L = ${L.toFixed(1)}`, bx - 6, (top + wy) / 2, { size: 11, color: P.text, align: 'right' });
