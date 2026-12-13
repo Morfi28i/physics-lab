@@ -5,6 +5,8 @@
 import { ic } from './icons.js';
 import { $, $$, h, store, fitCanvas, palette, renderMath, countUp, toast, reduceMotion, clamp, latinDigits } from './lib.js';
 import { EXPS } from './data.js';
+import { SOLVED } from './solved.js';
+import { renderSolve } from './solve.js';
 import { createLab } from './lab.js';
 import { renderTools, renderReport, GLOSS, FORMULAS } from './tools.js';
 import { renderMoreTools } from './tools2.js';
@@ -170,6 +172,7 @@ async function expPage(id, section) {
   <section class="xsec" id="s-results"><div class="wrap"><h2><span class="n">${N('results')}</span>النتايج والحسابات</h2><p class="sub">القراءات اللي بتسجلها بتنزل هنا. تقدر تعدّلها أو تكتب قراءاتك الحقيقية من المعمل — كل حاجة بتتحسب لحظياً وبتتحفظ.</p><div id="resHost"></div></div></section>
   <section class="xsec" id="s-theory"><div class="wrap"><h2><span class="n">${N('theory')}</span>النظرية</h2><div class="card prose" data-reveal data-say-src>${e.theory}</div>${figHTML(e.id)}</div></section>
   <section class="xsec" id="s-derivation"><div class="wrap"><h2><span class="n">${N('derivation')}</span>الاشتقاق والقوانين</h2><div class="card prose deriv" data-reveal data-say-src>${e.derivation}<div class="why">${e.why}</div></div></div></section>
+  ${SOLVED[e.id] ? `<div class="wrap"><a class="sx-cta card" data-reveal href="#/solve/${e.id}/solved"><span class="sx-cta-i">${ic('trophy')}</span><span class="sx-cta-t"><b>حل كأنك في الامتحان <small>Solve it like the exam</small></b><span>مسألتين محلولتين بالخطوات: الهدف ← النظرية ← الأدوات ← الخطوات ← النتايج، وأسئلة بأرقام جديدة تحلّها بنفسك وتتصحّح.</span></span><span class="sx-cta-go" aria-hidden="true">←</span></a></div>` : ''}
   <section class="xsec" id="s-steps"><div class="wrap"><h2><span class="n">${N('steps')}</span>خطوات العمل</h2><p class="sub">دوس على الخطوة لما تخلصها في المعمل الحقيقي — بتتحفظ.</p>
     ${e.caution ? `<div class="caution">${e.caution}</div>` : ''}
     <ol class="steps-big">${e.steps.map((s, k) => `<li data-step="${k}" data-reveal style="--d:${k % 5}"><span class="c">${k + 1}</span><span class="txt">${s}</span></li>`).join('')}</ol></div></section>
@@ -224,6 +227,11 @@ function subnavSpy() {
 function toolsPage() { document.title = 'الأدوات | معمل الفيزياء'; app.innerHTML = `<section class="xhero" style="--hue:var(--accent)"><div class="wrap"><h1>الأدوات</h1><p class="sub" style="color:var(--muted)">كل اللي تحتاجه جنبك في المعمل.</p></div></section><div class="wrap" id="toolsHost"></div>`; renderTools($('#toolsHost'), EXPS); renderMoreTools($('#toolsHost')); }
 const pageHero = (kicker, title, sub) => `<section class="xhero" style="--hue:var(--accent)"><div class="wrap"><h1>${title.split(' ').map((w, k) => `<span class="w"><span style="--i:${k}">${w}</span></span>`).join(' ')}</h1>${sub ? `<p class="sub" style="color:var(--muted)">${sub}</p>` : ''}</div></section>`;
 function learnPage() { document.title = 'فلاش كاردز | معمل الفيزياء'; app.innerHTML = pageHero('FLASHCARDS', 'فلاش كاردز', 'اختار مجموعة. الكروت اللي بتغلط فيها بترجعلك أسرع، واللي عارفها بتبعد (تكرار متباعد).') + `<div class="wrap page-pad" id="lHost"></div>`; renderFlashcards($('#lHost'), EXPS); }
+function solvePage(id, mode) {
+  document.title = 'حل كأنك في الامتحان | معمل الفيزياء';
+  app.innerHTML = pageHero('SOLVE LIKE THE EXAM', 'حل كأنك في الامتحان', 'كل تجربة ليها مسألتين محلولتين بخطوات الامتحان بالترتيب: الهدف ← النظرية ← الأدوات ← الخطوات ← النتايج. وفي «حلّها بنفسك» سؤال بأرقام جديدة كل مرة: حلّه في ورقة، اكتب الناتج، واتصحّحلك.') + `<div class="wrap page-pad" id="sxHost"></div>`;
+  renderSolve($('#sxHost'), id, mode, { onCheck: ok => { sfx(ok ? 'success' : 'wrong'); haptic(ok ? 'right' : 'wrong'); } });
+}
 function examPage() { document.title = 'امتحان تجريبي | معمل الفيزياء'; app.innerHTML = pageHero('MOCK EXAM', 'امتحان تجريبي') + `<div class="wrap page-pad" id="eHost"></div>`; renderExam($('#eHost'), EXPS); }
 function progressPage() { document.title = 'تقدّمي | معمل الفيزياء'; app.innerHTML = pageHero('MY PROGRESS', 'تقدّمي', 'كل حاجة محفوظة على جهازك. صدّرها من الأدوات ← نسخة احتياطية عشان تنقلها.') + `<div class="wrap page-pad" id="pHost"></div>`; renderProgress($('#pHost'), EXPS); $$('#pHost [data-count]').forEach(el => countUp(el, +el.dataset.count, 1300)); }
 function reportPage() { document.title = 'تقرير المعمل | معمل الفيزياء'; track('tool', { id: 'report' }); app.innerHTML = `<section class="xhero" style="--hue:var(--accent)"><div class="wrap"><h1>تقرير المعمل</h1><p class="sub" style="color:var(--muted)">اختار التجارب واطبع تقرير فيه القراءات والجراف والنتايج — أو احفظه PDF.</p></div></section><div class="wrap" id="repHost"></div>`; renderReport($('#repHost'), EXPS, loadSim); }
@@ -239,7 +247,7 @@ async function route() {
   if (route.booted) sfx('whoosh'); route.booted = true;
   $$('.formula-float').forEach(el => el.remove());
   const raw = location.hash.replace(/^#\/?/, '');
-  if (raw && !raw.includes('/') && !['tools', 'report', 'about', 'learn', 'exam', 'progress'].includes(raw)) { // in-page anchor like #experiments
+  if (raw && !raw.includes('/') && !['tools', 'report', 'about', 'learn', 'exam', 'solve', 'progress'].includes(raw)) { // in-page anchor like #experiments
     const t = document.getElementById(raw); if (t) { t.scrollIntoView({ behavior: 'smooth' }); return; }
   }
   const [page, id, sec] = raw.split('/');
@@ -253,10 +261,11 @@ async function route() {
     else if (page === 'about') aboutPage();
     else if (page === 'learn') learnPage();
     else if (page === 'exam') examPage();
+    else if (page === 'solve') solvePage(id, sec);
     else if (page === 'progress') progressPage();
     else notFound();
     setDesc(page, id);
-    const key = page === 'exam' ? 'learn' : (page || 'home');
+    const key = page === 'exam' || page === 'solve' ? 'learn' : (page || 'home');
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === key || (key === 'progress' && a.dataset.nav === 'learn' && !!a.closest('.top-nav'))));
     app.classList.remove('page-enter'); void app.offsetWidth; app.classList.add('page-enter');
     if (!sec && !(page === '' && raw.includes('#'))) scrollTo({ top: 0, behavior: 'instant' });
@@ -331,6 +340,7 @@ const DESC = {
   tools: 'أدوات معمل الفيزياء: ساعة إيقاف، محوّل وحدات، راسم جراف بأفضل خط، حاسبة انتشار الخطأ، الأرقام المعنوية، وثوابت فيزيائية.',
   report: 'اعمل تقرير معمل فيزياء جاهز للطباعة من قراءاتك: جداول وجرافات ونتايج ونسبة الخطأ.',
   learn: 'فلاش كاردز لتجارب معمل الفيزياء بنظام التكرار المتباعد: أسئلة الشفوي والقوانين والمصطلحات.',
+  solve: 'حل كأنك في الامتحان: مسائل محلولة لكل تجارب معمل الفيزياء بخطوات الهدف والنظرية والأدوات والخطوات والنتايج، بالعربي والإنجليزي، وأسئلة بأرقام جديدة تحلّها وتتصحّح.',
   exam: 'امتحان تجريبي بتايمر على تجارب معمل الفيزياء العملي، مع مراجعة الإجابات وأعلى درجة.',
   progress: 'تقدّمك في معمل الفيزياء: المستوى، أيام المذاكرة، الإنجازات، وحالة كل تجربة.',
   about: 'عن معمل الفيزياء التفاعلي ومطوّره Morfi — موشن ديزاينر وفيديو إديتور وويب ديفلوبر.',

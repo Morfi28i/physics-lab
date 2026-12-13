@@ -1,10 +1,10 @@
 /* Service worker — offline support.
    App shell: precached (cache-first, versioned). Fonts + PDFs: runtime cache; KaTeX is self-hosted in vendor/.
    Bump VERSION whenever any app file changes so clients get the update toast. */
-const VERSION = 'pl-v2.7.6';
+const VERSION = 'pl-v2.8.1';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
-  './js/app.js', './js/lib.js', './js/lab.js', './js/data.js', './js/tools.js', './js/tools2.js', './js/sfx.js', './js/progress.js', './js/learn.js', './js/viva.js', './js/extras.js', './js/icons.js',
+  './js/app.js', './js/lib.js', './js/lab.js', './js/data.js', './js/solved.js', './js/solve.js', './media/sheets/pendulum.webp', './media/sheets/hooke.webp', './media/sheets/wax.webp', './media/sheets/specific.webp', './media/sheets/cooling.webp', './media/sheets/viscosity.webp', './media/sheets/surface.webp', './media/sheets/sound.webp', './js/tools.js', './js/tools2.js', './js/sfx.js', './js/progress.js', './js/learn.js', './js/viva.js', './js/extras.js', './js/icons.js',
   './js/sims/_kit.js', './js/sims/pendulum.js', './js/sims/hooke.js', './js/sims/wax.js', './js/sims/specific.js', './js/sims/cooling.js', './js/sims/viscosity.js', './js/sims/surface.js', './js/sims/sound.js',
   './vendor/katex/katex.min.js', './vendor/katex/auto-render.min.js', './vendor/katex/katex.min.css',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'
